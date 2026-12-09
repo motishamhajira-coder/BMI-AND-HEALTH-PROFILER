@@ -1,0 +1,25 @@
+{
+  "name": "NutriPlate — BMI & Health Tracker",
+  "short_name": "NutriPlate",
+  "description": "Farm-to-table inspired BMI calculator, daily nutrition check, and lifestyle health profiler.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F3EBD0",
+  "theme_color": "#2F4A3A",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

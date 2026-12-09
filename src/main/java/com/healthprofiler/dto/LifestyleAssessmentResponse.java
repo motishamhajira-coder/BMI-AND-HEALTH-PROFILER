@@ -6,4 +6,4 @@ public record LifestyleAssessmentResponse(PhysicalActivity physicalActivity, Exe
  double stepGoalProgressPercent, String activityOverview, String movementSuggestions, Set<HealthCondition> healthConditions,
  Set<DietaryRestriction> dietaryRestrictions, Set<FoodAllergy> foodAllergies,
  String otherHealthCondition, String otherDietaryRestriction, String otherFoodAllergy,
- Set<String> precautions, Set<String> suitableFoodGuidance) {}
+ Set<String> precautions, Set<String> suitableFoodGuidance, String activitySuggestions) {}

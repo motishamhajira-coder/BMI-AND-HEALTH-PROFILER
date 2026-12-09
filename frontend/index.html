@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2F4A3A">
+  <meta name="description" content="NutriPlate — Farm-to-table inspired BMI Calculator, daily nutrition check, and lifestyle health tracker.">
+  <title>NutriPlate — BMI &amp; Health Tracker</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg">
+
+  <!-- Fonts: Playfair Display (headings), Caveat (menu accents), Inter (body/numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body data-screen="intro">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global screen-reader live announcer -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Navbar -->
+  <header class="app-header no-print" id="app-header">
+    <a class="brand-link" href="#menu-1" id="brand-home-link" aria-label="NutriPlate home">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c4.2 0 7-3.4 7-7.8 0-3.3-2.1-5.7-4.8-5.7-1.1 0-1.7.4-2.2.4s-1.1-.4-2.2-.4C7.1 7.5 5 9.9 5 13.2 5 17.6 7.8 21 12 21z"/>
+          <path d="M12 7.5V4"/>
+          <path d="M12 4.5c1.8-1.8 4.2-2 5.5-1.5-.3 1.7-1.8 3.2-4.2 3.3"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">NutriPlate</span>
+        <span class="brand-tag">Today's Special: You</span>
+      </span>
+    </a>
+
+    <div class="header-pills">
+      <span class="badge-soft" id="header-step-pill" aria-live="polite">Menu · Step 1</span>
+      <button class="btn btn-cream-outline" type="button" id="btn-replay-intro" title="Replay intro animation">Replay Intro</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+
+    <!-- ==================== SCREEN 1: INTRO (APPLE BURST) ==================== -->
+    <section class="screen intro-screen is-active" id="screen-intro" aria-label="Welcome to NutriPlate">
+      <div class="intro-particles" id="intro-particles" aria-hidden="true"></div>
+
+      <div class="intro-stage">
+        <div class="intro-sprite-wrap" id="intro-sprite-wrap">
+          <canvas class="intro-canvas" id="intro-apple-canvas" width="320" height="320" aria-label="Animated apple bursting open"></canvas>
+        </div>
+
+        <div class="intro-title-wrap" id="intro-title-wrap">
+          <h1 class="intro-title">NutriPlate — BMI &amp; Health Tracker</h1>
+          <p class="intro-subtitle">Today's Special: You</p>
+        </div>
+      </div>
+
+      <div class="intro-preload-dot" id="intro-preload-status" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Setting the table…</span>
+      </div>
+
+      <button class="btn btn-outline btn-sm intro-skip" type="button" id="btn-skip-intro">Skip →</button>
+    </section>
+
+    <!-- ==================== SCREENS 2 & 3: RESTAURANT MENU CARD ==================== -->
+    <section class="screen board-screen" id="screen-menu" aria-label="Health Menu Card">
+      <div class="board-parallax-layer" id="menu-parallax" aria-hidden="true"></div>
+
+      <div class="menu-book-stage" id="menu-book-stage">
+        <div class="menu-card" id="menu-card">
+          <div class="menu-curl-shadow" id="menu-curl-shadow" aria-hidden="true"></div>
+
+          <!-- MENU PAGE 1: BODY DETAILS -->
+          <div class="menu-card-inner" id="menu-page-1">
+            <div class="menu-corner-badge" id="live-bmi-badge" hidden aria-live="polite">
+              <span>Your BMI is about</span>
+              <strong id="live-bmi-value" class="tabular-nums">—</strong>
+            </div>
+
+            <header class="menu-page-head">
+              <p class="menu-kicker">Today's Menu · Page 1 of 2</p>
+              <h1 class="menu-title">Tell us about you</h1>
+              <p class="menu-subtitle">Fresh numbers, honest portions — let's measure your baseline.</p>
+            </header>
+
+            <div class="leaf-divider" aria-hidden="true">
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M2 8c4-5 10-5 14 0-4 5-10 5-14 0z"/>
+                <path d="M2 8h19"/>
+              </svg>
+            </div>
+
+            <form id="form-page-1" novalidate autocomplete="off">
+              <div class="menu-fields">
+                <!-- Weight -->
+                <div class="menu-field">
+                  <div class="menu-line">
+                    <div class="menu-label-group">
+                      <label class="menu-label" for="input-weight">Weight</label>
+                      <span class="menu-subhint">2–350 kg</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <div class="menu-control-group">
+                      <span class="input-box" id="box-weight">
+                        <input id="input-weight" name="weight" type="number" inputmode="decimal" step="any" min="2" max="772" placeholder="70" aria-describedby="err-weight">
+                        <span class="input-unit-tag" id="unit-tag-weight">kg</span>
+                      </span>
+                      <div class="seg-toggle" role="radiogroup" aria-label="Weight unit" id="toggle-weight-unit">
+                        <button class="seg-btn" type="button" role="radio" aria-checked="true" data-unit="KG">kg</button>
+                        <button class="seg-btn" type="button" role="radio" aria-checked="false" data-unit="LBS">lbs</button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="field-error" id="err-weight" role="alert"></p>
+                </div>
+
+                <!-- Height -->
+                <div class="menu-field">
+                  <div class="menu-line">
+                    <div class="menu-label-group">
+                      <label class="menu-label" id="label-height" for="input-height-cm">Height</label>
+                      <span class="menu-subhint">50–272 cm</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <div class="menu-control-group">
+                      <span class="input-box" id="box-height-cm">
+                        <input id="input-height-cm" name="heightCm" type="number" inputmode="decimal" step="any" min="50" max="272" placeholder="175" aria-describedby="err-height">
+                        <span class="input-unit-tag">cm</span>
+                      </span>
+
+                      <span class="menu-control-group" id="box-height-ft-wrap" hidden>
+                        <span class="input-box" id="box-height-ft">
+                          <input class="w-compact" id="input-height-ft" name="heightFt" type="number" inputmode="numeric" step="1" min="1" max="8" placeholder="5" aria-label="Height feet" aria-describedby="err-height">
+                          <span class="input-unit-tag">ft</span>
+                        </span>
+                        <span class="input-box" id="box-height-in">
+                          <input class="w-compact" id="input-height-in" name="heightIn" type="number" inputmode="decimal" step="any" min="0" max="11.9" placeholder="9" aria-label="Height inches" aria-describedby="err-height">
+                          <span class="input-unit-tag">in</span>
+                        </span>
+                      </span>
+
+                      <div class="seg-toggle" role="radiogroup" aria-label="Height unit" id="toggle-height-unit">
+                        <button class="seg-btn" type="button" role="radio" aria-checked="true" data-unit="CM">cm</button>
+                        <button class="seg-btn" type="button" role="radio" aria-checked="false" data-unit="FEET">ft+in</button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="field-error" id="err-height" role="alert"></p>
+                </div>
+
+                <!-- Age -->
+                <div class="menu-field">
+                  <div class="menu-line">
+                    <div class="menu-label-group">
+                      <label class="menu-label" for="input-age">Age</label>
+                      <span class="menu-subhint">2–120 years</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <div class="menu-control-group">
+                      <span class="input-box" id="box-age">
+                        <input id="input-age" name="age" type="number" inputmode="numeric" step="1" min="2" max="120" placeholder="24" aria-describedby="err-age">
+                        <span class="input-unit-tag">yrs</span>
+                      </span>
+                    </div>
+                  </div>
+                  <p class="field-error" id="err-age" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Optional BMR / TDEE Precision -->
+              <details class="optional-note" id="optional-calorie-details">
+                <summary>
+                  <span>Chef's Note: Optional Calorie Estimate (Sex &amp; Activity)</span>
+                  <span class="menu-subhint">Unlocks personalized TDEE</span>
+                </summary>
+                <div class="optional-note-body">
+                  <div>
+                    <p class="menu-subhint" id="lbl-opt-sex">Biological sex (for BMR)</p>
+                    <div class="chip-grid cols-2-fixed" id="chips-sex" role="radiogroup" aria-labelledby="lbl-opt-sex"></div>
+                  </div>
+                  <div>
+                    <p class="menu-subhint" id="lbl-opt-activity">Typical daily activity (for TDEE)</p>
+                    <div class="chip-grid" id="chips-activity" role="radiogroup" aria-labelledby="lbl-opt-activity"></div>
+                  </div>
+                </div>
+              </details>
+
+              <footer class="menu-footer">
+                <div class="menu-footer-row">
+                  <button class="btn btn-outline" type="button" id="btn-reset-page-1">Reset</button>
+                  <button class="btn btn-coral" type="submit" id="btn-next-page-1" disabled>Next →</button>
+                </div>
+              </footer>
+            </form>
+          </div>
+
+          <!-- MENU PAGE 2: DAILY HABITS (CHIPS ONLY, NO TYPING) -->
+          <div class="menu-card-inner" id="menu-page-2" hidden>
+            <header class="menu-page-head">
+              <p class="menu-kicker">Daily Specials · Page 2 of 2</p>
+              <h1 class="menu-title">Your daily habits</h1>
+              <p class="menu-subtitle">Pick the servings that match your typical day — no typing needed.</p>
+            </header>
+
+            <div class="leaf-divider" aria-hidden="true">
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M2 8c4-5 10-5 14 0-4 5-10 5-14 0z"/>
+                <path d="M2 8h19"/>
+              </svg>
+            </div>
+
+            <form id="form-page-2" novalidate>
+              <!-- A. Water intake -->
+              <section class="course-section" aria-labelledby="course-water-title">
+                <div class="course-head">
+                  <div>
+                    <h2 class="course-title" id="course-water-title">A. Water intake</h2>
+                    <p class="course-hint">How much water do you drink daily?</p>
+                  </div>
+                  <div class="course-visual" id="visual-water-glass" aria-hidden="true"></div>
+                </div>
+                <div class="chip-grid" id="chips-water" role="radiogroup" aria-labelledby="course-water-title"></div>
+              </section>
+
+              <!-- B. Daily calorie intake -->
+              <section class="course-section" aria-labelledby="course-cal-title">
+                <div class="course-head">
+                  <div>
+                    <h2 class="course-title" id="course-cal-title">B. Daily calorie intake</h2>
+                    <p class="course-hint">Roughly how many calories do you eat daily? · <em>A typical full meal is ~500–800 kcal</em></p>
+                  </div>
+                  <div class="course-visual" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12h18"/>
+                      <path d="M5 12a7 7 0 0 0 14 0"/>
+                      <path d="M9 7c0-1.2 1-2 1-3"/>
+                      <path d="M14 7c0-1.2 1-2 1-3"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="chip-grid" id="chips-calories" role="radiogroup" aria-labelledby="course-cal-title"></div>
+              </section>
+
+              <!-- C. Sleep -->
+              <section class="course-section" aria-labelledby="course-sleep-title">
+                <div class="course-head">
+                  <div>
+                    <h2 class="course-title" id="course-sleep-title">C. Sleep &amp; schedule</h2>
+                    <p class="course-hint">How many hours do you sleep daily, and how steady is your bedtime?</p>
+                  </div>
+                  <div class="course-visual" id="visual-sleep-moon" aria-hidden="true"></div>
+                </div>
+                <div class="chip-grid" id="chips-sleep" role="radiogroup" aria-labelledby="course-sleep-title"></div>
+                <div class="chip-grid cols-2-fixed" id="chips-sleep-schedule" role="radiogroup" aria-label="Sleep schedule regularity" style="margin-top: 0.65rem;"></div>
+              </section>
+
+              <footer class="menu-footer">
+                <div class="menu-footer-row">
+                  <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                    <button class="btn btn-outline" type="button" id="btn-back-page-2">← Back</button>
+                    <button class="btn btn-outline" type="button" id="btn-reset-page-2">Reset</button>
+                  </div>
+                  <button class="btn btn-coral" type="submit" id="btn-calculate" disabled>Calculate</button>
+                </div>
+              </footer>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: SALAD LOADER ==================== -->
+    <section class="screen loader-screen" id="screen-loader" aria-label="Preparing your results" aria-live="polite">
+      <div class="loader-stage">
+        <div class="salad-bowl-stage" id="salad-bowl-stage">
+          <canvas class="salad-canvas" id="salad-canvas" width="340" height="340" aria-hidden="true"></canvas>
+          <div class="salad-garnish-layer" id="salad-garnish-layer" aria-hidden="true"></div>
+        </div>
+
+        <p class="loader-caption" id="loader-caption">Chopping your numbers…</p>
+
+        <div class="loader-error-card" id="loader-error-card" hidden role="alert">
+          <h2>Kitchen hiccup</h2>
+          <p id="loader-error-message">We couldn't reach the health server just now.</p>
+          <div class="loader-error-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="btn-loader-edit">← Back to menu</button>
+            <button class="btn btn-coral btn-sm" type="button" id="btn-loader-retry">Retry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: RESULTS DASHBOARD ==================== -->
+    <section class="screen results-screen" id="screen-results" aria-label="Health Results Dashboard">
+      <div class="results-shell">
+        <div class="results-topbar">
+          <div>
+            <p class="menu-kicker">Fresh from the kitchen</p>
+            <h1 class="menu-title">Your NutriPlate Breakdown</h1>
+          </div>
+          <span class="badge-soft" id="results-mode-badge">Live Spring Boot API</span>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+          <!-- Left Panel: BMI Summary -->
+          <div class="results-left" id="results-left">
+            <article class="bmi-hero-card" aria-labelledby="bmi-card-title">
+              <p class="menu-kicker" id="bmi-card-title">Body Mass Index</p>
+              <div class="bmi-number tabular-nums" id="res-bmi-value">0.0</div>
+              <div>
+                <span class="status-pill" id="res-bmi-pill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="res-bmi-label">Normal weight</span>
+                </span>
+              </div>
+
+              <div class="gauge-wrap">
+                <canvas id="chart-bmi-gauge" aria-label="BMI semi-circular gauge"></canvas>
+              </div>
+              <div class="gauge-legend" aria-hidden="true">
+                <span class="gauge-legend-item"><span class="gauge-swatch" style="background:#4A90D9;"></span>&lt;18.5</span>
+                <span class="gauge-legend-item"><span class="gauge-swatch" style="background:#4CAF50;"></span>18.5–24.9</span>
+                <span class="gauge-legend-item"><span class="gauge-swatch" style="background:#F5A623;"></span>25–29.9</span>
+                <span class="gauge-legend-item"><span class="gauge-swatch" style="background:#E0533D;"></span>≥30</span>
+              </div>
+
+              <div class="healthy-range-box" id="res-healthy-range">Healthy range: —</div>
+              <p class="menu-subtitle" id="res-bmi-explanation" style="margin-bottom:0.85rem;"></p>
+
+              <div class="recap-chips" id="res-recap-chips" aria-label="Your entered measurements"></div>
+            </article>
+          </div>
+
+          <!-- Right Panel: Health Breakdown Cards -->
+          <div class="results-right" id="results-right">
+            <!-- 1. Hydration Card -->
+            <article class="results-card" id="card-hydration" aria-labelledby="h-hydration">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.5C12 2.5 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 2.5 12 2.5z"/>
+                    </svg>
+                  </span>
+                  <h2 class="card-title" id="h-hydration">Hydration</h2>
+                </div>
+                <span class="badge-soft" id="res-hydration-badge">—</span>
+              </div>
+              <p class="menu-subhint" id="res-hydration-summary"></p>
+              <div class="meter-group" id="res-hydration-bars"></div>
+              <ul class="tip-list" id="res-hydration-tips"></ul>
+            </article>
+
+            <!-- 2. Calories Card -->
+            <article class="results-card" id="card-calories" aria-labelledby="h-calories">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3c2 3 5 4.5 5 8.5a5 5 0 1 1-10 0c0-2.5 1.5-4.5 2.8-6.2.4 1.5 1.4 2.2 2.2 2.7 0-1.8-.3-3.4 0-5z"/>
+                    </svg>
+                  </span>
+                  <h2 class="card-title" id="h-calories">Calories</h2>
+                </div>
+                <span class="badge-soft" id="res-calories-badge">—</span>
+              </div>
+              <p class="menu-subhint" id="res-calories-summary"></p>
+              <div class="meter-group" id="res-calories-bars"></div>
+              <ul class="tip-list" id="res-calories-tips"></ul>
+            </article>
+
+            <!-- 3. Sleep Card -->
+            <article class="results-card" id="card-sleep" aria-labelledby="h-sleep">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                    </svg>
+                  </span>
+                  <h2 class="card-title" id="h-sleep">Sleep</h2>
+                </div>
+                <span class="badge-soft" id="res-sleep-pattern-badge">—</span>
+              </div>
+              <p class="menu-subhint" id="res-sleep-summary"></p>
+              <ul class="tip-list" id="res-sleep-tips"></ul>
+            </article>
+
+            <!-- 4. Overall Health Radar Chart -->
+            <article class="results-card radar-card" id="card-radar" aria-labelledby="h-radar">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 21 8.5 18 19 6 19 3 8.5"/>
+                    </svg>
+                  </span>
+                  <h2 class="card-title" id="h-radar">Overall Health Balance</h2>
+                </div>
+                <span class="badge-soft">0–100 index</span>
+              </div>
+              <div class="radar-wrap">
+                <canvas id="chart-health-radar" aria-label="Overall health radar chart"></canvas>
+              </div>
+              <div class="score-pills" id="res-score-pills" aria-label="Category scores summary"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bottom Full-Width Section -->
+        <div class="results-bottom">
+          <!-- Lifestyle CTA -->
+          <div class="lifestyle-cta-card no-print" id="lifestyle-cta-card">
+            <div class="lifestyle-cta-copy">
+              <h2 id="lifestyle-cta-heading">Take the Lifestyle Assessment →</h2>
+              <p>Add physical activity, daily steps, existing conditions, dietary restrictions, and allergies to round out your NutriPlate profile.</p>
+            </div>
+            <button class="btn btn-forest" type="button" id="btn-start-lifestyle">Take the Lifestyle Assessment →</button>
+          </div>
+
+          <!-- Lifestyle Summary Cards (populated after lifestyle completion) -->
+          <div class="lifestyle-summary-grid" id="lifestyle-summary-grid" hidden></div>
+
+          <!-- Dashboard Actions -->
+          <div class="results-actions no-print">
+            <button class="btn btn-outline" type="button" id="btn-recalculate">← Recalculate</button>
+            <button class="btn btn-outline" type="button" id="btn-start-over">Start over</button>
+            <button class="btn btn-forest" type="button" id="btn-print-summary">Download / Print summary</button>
+          </div>
+
+          <p class="disclaimer-note">
+            This tool gives general information only and is not medical advice. Please consult a healthcare professional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: LIFESTYLE ASSESSMENT (4 COURSES) ==================== -->
+    <section class="screen board-screen" id="screen-lifestyle" aria-label="Lifestyle Assessment Menu">
+      <div class="board-parallax-layer" id="lifestyle-parallax" aria-hidden="true"></div>
+
+      <div class="menu-book-stage" id="lifestyle-book-stage">
+        <div class="menu-card" id="lifestyle-card">
+          <div class="menu-curl-shadow" id="lifestyle-curl-shadow" aria-hidden="true"></div>
+
+          <div class="menu-card-inner" id="lifestyle-card-inner">
+            <div class="course-progress" aria-label="Lifestyle assessment progress">
+              <div class="course-dots" id="lifestyle-dots" aria-hidden="true">
+                <span class="course-dot is-current"></span>
+                <span class="course-dot"></span>
+                <span class="course-dot"></span>
+                <span class="course-dot"></span>
+              </div>
+              <span class="course-step-label" id="lifestyle-step-label">Course 1 of 4</span>
+            </div>
+
+            <form id="form-lifestyle" novalidate autocomplete="off">
+              <!-- Course 1: Physical activity -->
+              <div class="lifestyle-course" data-course="1">
+                <header class="menu-page-head">
+                  <p class="menu-kicker">Lifestyle Menu · Course 1</p>
+                  <h1 class="menu-title">Physical activity</h1>
+                  <p class="menu-subtitle">Tell us how you move through your week.</p>
+                </header>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-activity">Activity level</h2>
+                  <div class="chip-grid" id="chips-life-activity" role="radiogroup" aria-labelledby="lbl-life-activity"></div>
+                </section>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-freq">Exercise frequency</h2>
+                  <div class="chip-grid" id="chips-life-freq" role="radiogroup" aria-labelledby="lbl-life-freq"></div>
+                </section>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-duration">Average exercise duration</h2>
+                  <div class="range-wrap">
+                    <div class="range-header">
+                      <label for="input-life-duration" class="menu-subhint">Session length (0–180 min)</label>
+                      <span class="range-value tabular-nums" id="label-life-duration-val">30 min</span>
+                    </div>
+                    <input class="nutri-range" id="input-life-duration" type="range" min="0" max="180" step="5" value="30">
+                  </div>
+                </section>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-extype">Exercise type <span class="menu-subhint">(select all that apply)</span></h2>
+                  <div class="chip-grid" id="chips-life-extype" role="group" aria-labelledby="lbl-life-extype"></div>
+                  <div id="wrap-other-extype" hidden style="margin-top:0.65rem;">
+                    <label class="sr-only" for="input-other-extype">Specify other exercise type</label>
+                    <input class="text-input" id="input-other-extype" type="text" maxlength="100" placeholder="Describe your exercise (e.g. Swimming)">
+                  </div>
+                </section>
+              </div>
+
+              <!-- Course 2: Daily steps -->
+              <div class="lifestyle-course" data-course="2" hidden>
+                <header class="menu-page-head">
+                  <p class="menu-kicker">Lifestyle Menu · Course 2</p>
+                  <h1 class="menu-title">Daily steps</h1>
+                  <p class="menu-subtitle">Estimate your typical step count on an ordinary day.</p>
+                </header>
+
+                <section class="course-section">
+                  <div class="menu-line">
+                    <div class="menu-label-group">
+                      <label class="menu-label" for="input-life-steps">Steps per day</label>
+                      <span class="menu-subhint">0–60,000</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <div class="menu-control-group">
+                      <span class="input-box" id="box-life-steps">
+                        <input class="w-wide" id="input-life-steps" type="number" inputmode="numeric" min="0" max="60000" step="100" placeholder="8000" aria-describedby="err-life-steps">
+                        <span class="input-unit-tag">steps</span>
+                      </span>
+                    </div>
+                  </div>
+                  <p class="field-error" id="err-life-steps" role="alert"></p>
+
+                  <p class="menu-subhint" style="margin:0.85rem 0 0.45rem;">Quick pick:</p>
+                  <div class="chip-grid" id="chips-life-steps"></div>
+                </section>
+              </div>
+
+              <!-- Course 3: Existing health conditions -->
+              <div class="lifestyle-course" data-course="3" hidden>
+                <header class="menu-page-head">
+                  <p class="menu-kicker">Lifestyle Menu · Course 3</p>
+                  <h1 class="menu-title">Existing health conditions</h1>
+                  <p class="menu-subtitle">Select any that apply, or choose "No known health conditions".</p>
+                </header>
+
+                <section class="course-section">
+                  <div class="chip-grid" id="chips-life-conditions" role="group" aria-label="Existing health conditions"></div>
+                  <div id="wrap-other-condition" hidden style="margin-top:0.7rem;">
+                    <label class="sr-only" for="input-other-condition">Specify other health condition</label>
+                    <input class="text-input" id="input-other-condition" type="text" maxlength="200" placeholder="Specify other health condition (optional)">
+                  </div>
+                </section>
+              </div>
+
+              <!-- Course 4: Dietary restrictions & food allergies -->
+              <div class="lifestyle-course" data-course="4" hidden>
+                <header class="menu-page-head">
+                  <p class="menu-kicker">Lifestyle Menu · Course 4</p>
+                  <h1 class="menu-title">Diet &amp; allergies</h1>
+                  <p class="menu-subtitle">So NutriPlate's guidance respects your plate.</p>
+                </header>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-diet">Dietary restrictions</h2>
+                  <div class="chip-grid" id="chips-life-diet" role="group" aria-labelledby="lbl-life-diet"></div>
+                  <div id="wrap-other-diet" hidden style="margin-top:0.7rem;">
+                    <label class="sr-only" for="input-other-diet">Specify other dietary restriction</label>
+                    <input class="text-input" id="input-other-diet" type="text" maxlength="200" placeholder="Specify other dietary preference (optional)">
+                  </div>
+                </section>
+
+                <section class="course-section">
+                  <h2 class="course-title" id="lbl-life-allergy">Food allergies</h2>
+                  <div class="chip-grid" id="chips-life-allergy" role="group" aria-labelledby="lbl-life-allergy"></div>
+                  <div id="wrap-other-allergy" hidden style="margin-top:0.7rem;">
+                    <label class="sr-only" for="input-other-allergy">Specify other food allergy</label>
+                    <input class="text-input" id="input-other-allergy" type="text" maxlength="200" placeholder="Specify other food allergy (optional)">
+                  </div>
+                </section>
+              </div>
+
+              <footer class="menu-footer">
+                <div class="menu-footer-row">
+                  <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                    <button class="btn btn-outline" type="button" id="btn-life-back">← Back</button>
+                    <button class="btn btn-outline" type="button" id="btn-life-reset">Reset</button>
+                  </div>
+                  <button class="btn btn-coral" type="button" id="btn-life-next" disabled>Next →</button>
+                </div>
+              </footer>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GSAP 3 CDN (defer-loaded before ES module entry; Chart.js is lazy-loaded on Results) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

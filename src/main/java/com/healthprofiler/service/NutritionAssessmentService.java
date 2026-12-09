@@ -14,7 +14,7 @@ import java.util.*;
   if(r.getDailyCalories()!=null)rec.add("Compare calorie intake with your BMI assessment estimate in context; one day is not a diagnosis.");else rec.add("No TDEE was supplied; calorie comparison is unavailable. Complete BMI with sex and activity level for an estimate.");
   if(!r.getRegularSleepSchedule())rec.add("A consistent sleep and wake time may support a regular sleep routine.");
   if(r.getSleepDuration()==SleepDuration.LESS_THAN_5_HOURS||r.getSleepDuration()==SleepDuration.FIVE_TO_SIX_HOURS)rec.add("Consider sleep habits and seek professional advice if sleep concerns persist.");
-  String calorieCompare=r.getDailyCalories()==null?"UNAVAILABLE_NO_TDEE":Math.abs(r.getDailyCaloriesConsumed()-r.getDailyCalories())<=r.getDailyCalories()*.1?"CLOSE_TO_ESTIMATE":r.getDailyCaloriesConsumed()>r.getDailyCalories()?"ABOVE_ESTIMATE":"BELOW_ESTIMATE";
+  String calorieCompare=r.getDailyCalories()==null?"UNAVAILABLE_NO_TDEE":r.getDailyCaloriesConsumed()==null?"UNAVAILABLE_INTAKE_NOT_REPORTED":Math.abs(r.getDailyCaloriesConsumed()-r.getDailyCalories())<=r.getDailyCalories()*.1?"CLOSE_TO_ESTIMATE":r.getDailyCaloriesConsumed()>r.getDailyCalories()?"ABOVE_ESTIMATE":"BELOW_ESTIMATE";
   return new NutritionAssessmentResponse(r.getWaterIntake().name(),target,comparison,hyd,r.getDailyCaloriesConsumed(),r.getDailyCalories(),calorieCompare,r.getSleepDuration().name(),sleep,r.getRegularSleepSchedule(),List.of("Calorie needs and intake vary; this comparison is not a diagnosis."),rec);
  }
 }

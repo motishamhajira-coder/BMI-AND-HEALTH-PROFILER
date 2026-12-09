@@ -3,7 +3,7 @@ import com.healthprofiler.enums.*;
 import jakarta.validation.constraints.*;
 public class NutritionAssessmentRequest {
  @NotNull private WaterIntake waterIntake;
- @NotNull @DecimalMin("0") @DecimalMax("10000") private Double dailyCaloriesConsumed;
+ @DecimalMin("0") @DecimalMax("10000") private Double dailyCaloriesConsumed; // optional: user may be unsure
  @DecimalMin("0") @DecimalMax("10000") private Double dailyCalories;
  @NotNull private SleepDuration sleepDuration;
  @NotNull private Boolean regularSleepSchedule;
