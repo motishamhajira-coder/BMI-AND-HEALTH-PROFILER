@@ -1,0 +1,360 @@
+========================================================================================
+EXPLORATORY DATA ANALYSIS (EDA) SUMMARY REPORT
+NHANES BMI AND HEALTH PROFILER - ML RECOMMENDATION MODULE
+========================================================================================
+Source Dataset Analyzed : Training_dataset.csv (80% training split ONLY)
+Testing Dataset Usage   : EXCLUDED (0 rows accessed; zero data leakage)
+
+----------------------------------------------------------------------------------------
+1. DATASET DIMENSIONS & VARIABLE CLASSIFICATION
+----------------------------------------------------------------------------------------
+Training Dataset Shape  : 6,247 rows x 309 columns
+Unique Participants     : 6,247 (duplicate SEQN = 0)
+Column Role Breakdown (from Feature_selection_report.csv + training split audit):
+  - identifier              :   1 columns
+  - survey_weight_or_admin  :  18 columns
+  - numerical_core          : 157 columns
+  - categorical_or_binary   :  71 columns
+  - time_string             :   4 columns
+  - boolean_quality_flag    :   1 columns
+  - high_missing_gt70       :  42 columns
+  - constant_zero_var       :  15 columns
+
+----------------------------------------------------------------------------------------
+2. COLUMN DESCRIPTIONS (BY DOMAIN CATEGORY)
+----------------------------------------------------------------------------------------
+
+[A. Demographic features] (3 columns)
+  - SEQN                                 | Identifier              | Respondent sequence number
+  - RIDAGEYR                             | Numerical               | Age in years at screening
+  - RIAGENDR                             | Categorical             | Gender
+
+[B. BMI and body measurement features] (3 columns)
+  - BMXWT                                | Numerical               | Weight (kg)
+  - BMXHT                                | Numerical               | Standing Height (cm)
+  - BMXBMI                               | Numerical               | Body Mass Index (kg/m**2)
+
+[C. Dietary intake features] (247 columns)
+  - WTDRD1                               | Survey Weight (Numeric) | Dietary day one sample weight
+  - WTDR2D                               | Survey Weight (Numeric) | Dietary two-day sample weight
+  - DR1DRSTZ                             | Survey Metadata / Admin | Dietary recall status
+  - DR1EXMER                             | Survey Metadata / Admin | Interviewer ID code
+  - DRABF                                | Survey Metadata / Admin | Breast-fed infant (either day)
+  - DRDINT                               | Survey Metadata / Admin | Number of days of intake
+  - DR1DBIH                              | Survey Metadata / Admin | # of days b/w intake and HH interview
+  - DR1DAY                               | Survey Metadata / Admin | Intake day of the week
+  - DR1LANG                              | Survey Metadata / Admin | Language respondent used mostly
+  - DR1MRESP                             | Survey Metadata / Admin | Main respondent for this interview
+  - DR1HELP                              | Survey Metadata / Admin | Helped in responding for this interview
+  - DBQ095Z                              | Categorical             | Type of table salt used
+  - DBD100                               | Categorical             | How often add salt to food at table
+  - DRQSPREP                             | Categorical             | Salt used in preparation?
+  - DR1STY                               | Categorical             | Salt used at table yesterday?
+  - DR1SKY                               | Categorical             | Type of salt used yesterday
+  - DRQSDIET                             | Categorical             | On special diet?
+  - DRQSDT1                              | Binary / Categorical    | Weight loss/Low calorie diet
+  - DRQSDT2                              | Binary / Categorical    | Low fat/Low cholesterol diet
+  - DRQSDT3                              | Binary / Categorical    | Low salt/Low sodium diet
+  - DRQSDT4                              | Binary / Categorical    | Sugar free/Low sugar diet
+  - DRQSDT5                              | Binary / Categorical    | Low fiber diet
+  - DRQSDT6                              | Binary / Categorical    | High fiber diet
+  - DRQSDT7                              | Binary / Categorical    | Diabetic diet
+  - DRQSDT8                              | Binary / Categorical    | Weight gain/Muscle building diet
+  ... (222 additional columns in C. Dietary intake features; Day 1 & Day 2 nutrients, fatty-acid subcomponents, shellfish & fish indicators)
+
+[D. Physical activity features] (13 columns)
+  - PAD790Q                              | Numerical               | Frequency of moderate LTPA
+  - PAD790U                              | Categorical             | Moderate LTPA unit (day/week/month/year)
+  - PAD800                               | Numerical               | Minutes moderate LTPA
+  - PAD810Q                              | Numerical               | Frequency of vigorous LTPA
+  - PAD810U                              | Categorical             | Vigorous LTPA unit (day/week/month/year)
+  - PAD820                               | Numerical               | Minutes vigorous LTPA
+  - PAD680                               | Numerical               | Minutes sedentary activity
+  - Moderate_Activity_Weekly             | Numerical               | Calculated frequency of moderate leisure-time physical activity per week (times/week)
+  - Vigorous_Activity_Weekly             | Numerical               | Calculated frequency of vigorous leisure-time physical activity per week (times/week)
+  - Moderate_Activity_Minutes_Weekly     | Numerical               | Calculated total moderate leisure-time physical activity duration per week (minutes/week)
+  - Vigorous_Activity_Minutes_Weekly     | Numerical               | Calculated total vigorous leisure-time physical activity duration per week (minutes/week)
+  - Total_Activity_Minutes_Weekly        | Numerical               | Sum of weekly moderate and vigorous leisure-time physical activity minutes (minutes/week)
+  - Sedentary_Category                   | Categorical             | Derived daily sitting time category based on PAD680 (<240 Low, 240-480 Moderate, >480 High)
+
+[E. Sleep features] (9 columns)
+  - SLQ300                               | Time String (HH:MM)     | Usual sleep time on weekdays or workdays
+  - SLQ310                               | Time String (HH:MM)     | Usual wake time on weekdays or workdays
+  - SLD012                               | Numerical               | Sleep hours - weekdays or workdays
+  - SLQ320                               | Time String (HH:MM)     | Usual sleep time on weekends
+  - SLQ330                               | Time String (HH:MM)     | Usual wake time on weekends
+  - SLD013                               | Numerical               | Sleep hours - weekends
+  - Average_Sleep_Hours                  | Numerical               | Weighted average daily sleep duration ((5*SLD012 + 2*SLD013) / 7 hours)
+  - Sleep_Estimate_Contains_Censored_Value | Boolean Flag            | Boolean flag indicating whether SLD012 or SLD013 is boundary-coded (2=<3h or 14=>=14h)
+  - Sleep_Category                       | Categorical             | Derived sleep duration category (<7h Short Sleep, 7-9h 7-9 Hours, >9h Long Sleep)
+
+[F. Medical condition features] (28 columns)
+  - MCQ010                               | Binary / Categorical    | Ever been told you have asthma
+  - MCQ035                               | Binary / Categorical    | Still have asthma
+  - MCQ040                               | Binary / Categorical    | Had asthma attack in past year
+  - MCQ050                               | Binary / Categorical    | Emergency care visit for asthma/past yr
+  - AGQ030                               | Binary / Categorical    | Did SP have episode of hay fever/past yr
+  - MCQ053                               | Binary / Categorical    | Taking treatment for anemia/past 3 mos
+  - MCQ160A                              | Binary / Categorical    | Doctor ever said you had arthritis
+  - MCQ195                               | Categorical             | Which type of arthritis was it?
+  - MCQ160B                              | Binary / Categorical    | Ever told had congestive heart failure
+  - MCQ160C                              | Binary / Categorical    | Ever told you had coronary heart disease
+  - MCQ160D                              | Binary / Categorical    | Ever told you had angina/angina pectoris
+  - MCQ160E                              | Binary / Categorical    | Ever told you had heart attack
+  - MCQ160F                              | Binary / Categorical    | Ever told you had a stroke
+  - MCQ160M                              | Binary / Categorical    | Ever told you had thyroid problem
+  - MCQ170M                              | Binary / Categorical    | Do you still have thyroid problem
+  - MCQ160P                              | Binary / Categorical    | Ever told you had COPD, emphysema, ChB
+  - MCQ160L                              | Binary / Categorical    | Ever told you had any liver condition
+  - MCQ170L                              | Binary / Categorical    | Do you still have a liver condition
+  - MCQ550                               | Binary / Categorical    | Has DR ever said you have gallstones
+  - MCQ560                               | Binary / Categorical    | Ever had gallbladder surgery?
+  - MCQ220                               | Binary / Categorical    | Ever told you had cancer or malignancy
+  - MCQ230A                              | Categorical             | 1st cancer - what kind was it?
+  - MCQ230B                              | Categorical             | 2nd cancer - what kind was it?
+  - MCQ230C                              | Categorical             | 3rd cancer - what kind was it?
+  - MCQ230D                              | Categorical             | More than 3 kinds of cancer
+  - OSQ230                               | Binary / Categorical    | Any metal objects inside your body?
+  - Reported_Ever_Condition_Count        | Numerical               | Count of chronic medical conditions ever diagnosed (sum of Yes=1 across MCQ160A-P)
+  - Available_Condition_Responses        | Numerical               | Number of valid Yes/No responses across the 9 MCQ160* medical condition questions
+
+[G. Dietary behaviour features] (6 columns)
+  - DBQ301                               | Binary / Categorical    | Community/Government meals delivered
+  - DBQ330                               | Binary / Categorical    | Eat meals at Community/Senior center
+  - DBQ930                               | Binary / Categorical    | Main meal planner/preparer
+  - DBQ935                               | Binary / Categorical    | Shared meal planning/preparing duty
+  - DBQ940                               | Binary / Categorical    | Main food shopper
+  - DBQ945                               | Binary / Categorical    | Shared food shopping duty
+
+----------------------------------------------------------------------------------------
+3. DESCRIPTIVE STATISTICS (KEY VARIABLES - TRAINING SET)
+----------------------------------------------------------------------------------------
+Feature                              Count       Mean        Std       Min        50%        Max
+RIDAGEYR                             6,247      53.69      17.49     20.00      57.00      80.00
+BMXWT                                4,799      83.30      22.49     27.90      79.80     248.20
+BMXHT                                4,808     166.80      10.02    133.00     166.35     197.10
+BMXBMI                               4,786      29.86       7.42     11.10      28.50      74.80
+DR1TKCAL                             3,854    1980.04     911.66      0.00    1846.00   10446.00
+DR1TPROT                             3,854      74.82      40.00      0.00      67.70     459.15
+DR1TCARB                             3,854     222.51     114.87      0.00     204.41    1300.94
+DR1TSUGR                             3,854      95.38      69.50      0.00      81.25     953.90
+DR1TFIBE                             3,854      16.22      10.49      0.00      14.10     117.30
+DR1TTFAT                             3,854      83.52      45.93      0.00      76.31     505.62
+DR1TSFAT                             3,854      26.69      16.34      0.00      23.75     208.84
+DR1TSODI                             3,854    3072.30    1642.86      0.00    2769.00   20006.00
+DR1_320Z                             3,854    1297.39    1244.68      0.00    1014.45   26879.61
+DR1TALCO                             3,854       7.77      22.15      0.00       0.00     448.10
+DR2TKCAL                             3,440    1999.93     915.47      0.00    1872.00   10233.00
+Moderate_Activity_Minutes_Weekly     4,856     283.41     456.48      0.19     180.00    6300.00
+Vigorous_Activity_Minutes_Weekly     2,758     161.96     344.16      0.19      60.00    5040.00
+Total_Activity_Minutes_Weekly        2,682     488.37     706.43      1.63     300.00    7980.00
+PAD680                               6,176     363.87     211.92      1.00     300.00    1380.00
+SLD012                               6,161       7.72       1.61      2.00       8.00      14.00
+SLD013                               6,161       8.26       1.72      2.00       8.00      14.00
+Average_Sleep_Hours                  6,140       7.87       1.50      2.00       8.00      14.00
+Reported_Ever_Condition_Count        6,246       0.80       1.14      0.00       0.00       8.00
+
+----------------------------------------------------------------------------------------
+4. MISSING-VALUE ANALYSIS (NO IMPUTATION PERFORMED)
+----------------------------------------------------------------------------------------
+Total Columns: 309
+  - 0.00% Missing           : 4 columns
+  - >0% to <10% Missing     : 31 columns (Sleep, core Medical, PAD680, DBQ930-945)
+  - 10% to 35% Missing      : 9 columns (BMX anthropometry ~23.4%, Moderate PA ~22.2%, OSQ230 26.8%)
+  - >35% to 70% Missing     : 209 columns (DR1 ~38.3%, DR2 ~44.9%, Vigorous/Total PA ~55.9-57.1%, DBQ301/330 ~55.0%)
+  - >70% Missing (Skip/Rare): 56 columns (Dietary sub-questions DRD350*Q/DRD370*Q, DRQSDT*, follow-up MCQ*)
+
+Domain-Level Missingness Summary (Raw Training Set):
+Domain Category                           Cols  0%-Miss  >70%-Miss    Mean%     Max%
+A. Demographic features                      3        3          0    0.00%    0.00%
+E. Sleep features                            9        0          0    1.57%    1.97%
+G. Dietary behaviour features                6        0          0   18.48%   54.97%
+B. BMI and body measurement features         3        0          0   23.20%   23.39%
+F. Medical condition features               28        1         10   33.17%   99.97%
+D. Physical activity features               13        0          0   34.52%   57.07%
+C. Dietary intake features                 247        0         46   54.27%   99.97%
+
+----------------------------------------------------------------------------------------
+5. IMPORTANT DISTRIBUTION OBSERVATIONS
+----------------------------------------------------------------------------------------
+A. BMI (BMXBMI):
+  - Valid n = 4,786 (missing = 1,461, 23.39%).
+  - Mean = 29.86 kg/m^2, SD = 7.42, Median = 28.50, IQR = 9.00 (Q1=24.60, Q3=33.60).
+  - Right-skewed distribution (skewness = 1.23, min = 11.1, max = 74.8).
+  - IQR outlier fences: [11.10, 47.10] -> 139 high outliers (> 47.10), 1 low outliers.
+  - WHO Categories (among valid BMI):
+      * Underweight (<18.5)     :    63 (1.32%)
+      * Normal (18.5-24.9)      : 1,232 (25.74%)
+      * Overweight (25.0-29.9)  : 1,517 (31.70%)
+      * Obesity I (30.0-34.9)   :   977 (20.41%)
+      * Obesity II (35.0-39.9)  :   536 (11.20%)
+      * Obesity III (>=40.0)    :   461 (9.63%)
+
+B. Demographics (RIDAGEYR, RIAGENDR):
+  - Age range: 20 to 80 years (mean = 53.69, median = 57.0).
+  - 414 participants (6.63%) are top-coded at age 80 per NHANES privacy policy.
+  - Gender: Female = 3,496 (55.96%), Male = 2,751 (44.04%).
+
+C. Dietary Intake & Behaviors:
+  - Day 1 recall available for n = 3,854 (61.69%); Day 2 recall for n = 3,440.
+  - Day 1 Energy (DR1TKCAL): median = 1846.0 kcal, mean = 1980.0, 95th pct = 3581.5, max = 10446.0.
+  - Nutrient distributions are strongly right-skewed (e.g., Sodium median = 2769 mg, max = 20006 mg; Water median = 1014 g, max = 26880 g).
+  - Extreme dietary observations: kcal < 500 = 61, kcal > 5,000 = 38, water > 8,000 g = 5, sodium > 6,000 mg = 196.
+
+D. Physical Activity & Sedentary Behavior:
+  - Moderate PA (n=4,856): median = 180.0 min/wk, 75th pct = 315.0, max = 6300.0.
+  - Vigorous PA (n=2,758): median = 60.0 min/wk, 75th pct = 180.0, max = 5040.0.
+  - Daily Sitting (PAD680, n=6,176): median = 300 min/day (5.0 hrs), mean = 363.9 min/day.
+  - Sedentary Categories:
+      * Low       : 1,611 (26.08%)
+      * Moderate  : 3,206 (51.91%)
+      * High      : 1,359 (22.00%)
+
+E. Sleep Duration:
+  - Average Sleep Hours (n=6,140): mean = 7.87 h, median = 8.00 h.
+  - Weekend sleep (median 8.0 h, mean 8.26 h) is slightly longer than weekday sleep (median 8.0 h, mean 7.72 h).
+  - 85 training records contain boundary-censored sleep codes (2 = <3h or 14 = >=14h).
+      * Short Sleep : 1,259 (20.50%)
+      * 7-9 Hours   : 3,964 (64.56%)
+      * Long Sleep  :   917 (14.93%)
+
+F. Medical Conditions:
+  - Most prevalent ever-diagnosed/reported conditions:
+      * Metal Objects in Body     (OSQ230): 33.72% (1,541/4,570)
+      * Arthritis                 (MCQ160A): 32.53% (2,028/6,235)
+      * Hay Fever (past yr)       (AGQ030): 18.47% (1,153/6,243)
+      * Asthma (ever)             (MCQ010): 18.10% (1,129/6,239)
+      * Cancer / Malignancy       (MCQ220): 15.10% (942/6,240)
+      * Thyroid Problem           (MCQ160M): 13.68% (852/6,230)
+      * Gallbladder Surgery       (MCQ560): 11.73% (732/6,239)
+      * Gallstones                (MCQ550): 11.04% (688/6,230)
+  - Reported_Ever_Condition_Count: 0 conditions = 3,320, 1 condition = 1,678, 2+ conditions = 1,248.
+
+----------------------------------------------------------------------------------------
+6. CORRELATION FINDINGS (SUITABLE NUMERICAL VARIABLES ONLY)
+----------------------------------------------------------------------------------------
+Excluded from correlation matrix: SEQN (ID), survey weights/admin metadata, binary/categorical codes, constant columns, and >70% missing columns.
+
+Top Positive Correlations with BMXBMI (excluding BMXWT & BMXHT):
+  - Reported_Ever_Condition_Count     : Pearson r = +0.1548, Spearman rho = +0.1606 (n=4,786)
+  - PAD680                            : Pearson r = +0.1199, Spearman rho = +0.1000 (n=4,754)
+  - DR1BWATZ                          : Pearson r = +0.0938, Spearman rho = +0.1203 (n=3,812)
+  - DR2BWATZ                          : Pearson r = +0.0773, Spearman rho = +0.1314 (n=3,401)
+  - DR1TP204                          : Pearson r = +0.0560, Spearman rho = +0.0622 (n=3,812)
+  - DR2TP204                          : Pearson r = +0.0378, Spearman rho = +0.0427 (n=3,401)
+  - DR1TM161                          : Pearson r = +0.0318, Spearman rho = +0.0384 (n=3,812)
+  - DR1TS180                          : Pearson r = +0.0298, Spearman rho = +0.0395 (n=3,812)
+
+Top Negative Correlations with BMXBMI (excluding BMXWT & BMXHT):
+  - DR2TNUMF                          : Pearson r = -0.1515, Spearman rho = -0.1509 (n=3,401)
+  - DR2TFIBE                          : Pearson r = -0.1500, Spearman rho = -0.1654 (n=3,401)
+  - DR1TNUMF                          : Pearson r = -0.1399, Spearman rho = -0.1322 (n=3,812)
+  - DR2TMAGN                          : Pearson r = -0.1390, Spearman rho = -0.1634 (n=3,401)
+  - DR1TFF                            : Pearson r = -0.1326, Spearman rho = -0.1374 (n=3,812)
+  - DR1TFIBE                          : Pearson r = -0.1211, Spearman rho = -0.1264 (n=3,812)
+  - DR2TPOTA                          : Pearson r = -0.1201, Spearman rho = -0.1322 (n=3,401)
+  - DR1TMAGN                          : Pearson r = -0.1180, Spearman rho = -0.1232 (n=3,812)
+
+Strongest Pairwise Numerical Correlations (|r| >= 0.25 among core variables):
+  - SLD012 <-> Average_Sleep_Hours: r = +0.9678
+  - DR1TTFAT <-> DR1TSFAT: r = +0.8936
+  - BMXWT <-> BMXBMI: r = +0.8896
+  - DR1TKCAL <-> DR1TTFAT: r = +0.8754
+  - DR1TKCAL <-> DR1TCARB: r = +0.8597
+  - DR1TCARB <-> DR1TSUGR: r = +0.8307
+  - SLD013 <-> Average_Sleep_Hours: r = +0.8077
+  - DR1TKCAL <-> DR1TSFAT: r = +0.7968
+  - DR1TKCAL <-> DR1TSODI: r = +0.7752
+  - DR1TKCAL <-> DR1TPROT: r = +0.7615
+  - DR1TPROT <-> DR1TSODI: r = +0.7421
+  - DR1TTFAT <-> DR1TSODI: r = +0.7092
+  - DR1TPROT <-> DR1TTFAT: r = +0.6902
+  - DR1TSFAT <-> DR1TSODI: r = +0.6419
+  - DR1TKCAL <-> DR1TSUGR: r = +0.6354
+
+----------------------------------------------------------------------------------------
+7. BMI AND LIFESTYLE RELATIONSHIP OBSERVATIONS
+----------------------------------------------------------------------------------------
+- Gender & Age: Females and males have similar overall mean BMI, with BMI peaking in middle adulthood (ages 40-69) and tapering slightly in ages 70-80.
+    * Female: n=2,672, mean=30.28, median=28.80
+    * Male: n=2,114, mean=29.33, median=28.10
+- Sedentary Behavior: Higher daily sitting time (PAD680 / Sedentary_Category) is positively associated with BMI:
+    * Sedentary Low     : n=1,202, mean=28.97, median=27.70
+    * Sedentary Moderate: n=2,496, mean=29.71, median=28.30
+    * Sedentary High    : n=1,056, mean=31.25, median=29.90
+- Physical Activity: Higher vigorous/moderate activity quartiles show lower mean/median BMI:
+    * Vigorous PA Q1 (Lowest) : n=667, mean=29.71, median=28.40
+    * Vigorous PA Q2          : n=428, mean=29.02, median=27.50
+    * Vigorous PA Q3          : n=600, mean=28.16, median=26.85
+    * Vigorous PA Q4 (Highest): n=432, mean=27.91, median=26.50
+- Sleep Duration: Short sleep (<7h) exhibits slightly higher mean BMI than 7-9 Hours:
+    * Sleep Short Sleep : n=983, mean=30.79, median=29.50
+    * Sleep 7-9 Hours   : n=3,063, mean=29.51, median=28.20
+    * Sleep Long Sleep  : n=682, mean=30.10, median=28.40
+- Dietary Intake & Special Diet: Single-day macronutrient totals show very weak linear correlation with cross-sectional BMI (reverse causation / under-reporting common in NHANES); however, participants reporting a special diet (DRQSDIET=1) have substantially higher BMI:
+    * Special Diet No                    : n=3,197, mean=29.60, median=28.30
+    * Special Diet Yes (On Special Diet) : n=612, mean=32.03, median=30.90
+- Medical Conditions: BMI increases steadily with chronic condition burden and is notably higher among participants with gallbladder disease, congestive heart failure, arthritis, and liver conditions:
+    * Condition Count 0  : n=2,491, mean=28.87, median=27.50
+    * Condition Count 1  : n=1,310, mean=30.33, median=29.10
+    * Condition Count 2  : n=605, mean=31.29, median=29.70
+    * Condition Count 3  : n=211, mean=32.01, median=30.90
+    * Condition Count 4+ : n=169, mean=33.02, median=31.80
+
+----------------------------------------------------------------------------------------
+8. POTENTIAL DATA-QUALITY ISSUES DISCOVERED DURING EDA
+----------------------------------------------------------------------------------------
+1) SAS Floating-Point Zero Representation (~5.397605346934028e-79) in Dietary Data:
+   - 134 numeric columns in Training_dataset.csv contain ~5.3976e-79 instead of 0.0
+     because Stage 04 used `5.397605e-79` exact float matching (which missed `5.397605346934028e-79`),
+     and in SAS XPT files decoded by `pandas.read_sas`, ~5.3976e-79 represents exact zero intake (0.0).
+     Example affected counts: DR1TKCAL=5, DR1TATOA=3,343, DR1TALCO=3,029, WTDR2D=414.
+2) Zero-to-NaN Conversion Artifact in Physical Activity (Stage 07):
+   - `07_clean_physical_activity.py` masked `abs(val) < 1e-70` as NaN, inadvertently turning valid 0-frequency
+     activity responses in PAD790Q / PAD810Q into NaN rather than 0. Consequently, `Moderate_Activity_Minutes_Weekly`
+     has min=0.19 (no zeros) and 22.27% missing, `Vigorous_Activity_Minutes_Weekly` has 55.85% missing, and
+     `Total_Activity_Minutes_Weekly` (= Mod + Vig) is NaN whenever vigorous activity is missing (57.07% missing).
+3) Residual NHANES Non-Response Codes (7 / 9 / 99) in Dietary Categorical Columns:
+   - DBQ095Z: {99: 7} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DBD100: {9: 7} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DRQSPREP: {9: 27} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR1STY: {9: 6} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR1SKY: {99: 3} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DRQSDIET: {9: 3} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR1_300: {9: 14} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR1TWSZ: {99: 74} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DRD340: {7: 5, 9: 5} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DRD360: {7: 4, 9: 2} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR2_300: {9: 4} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+   - DR2TWSZ: {99: 64} (Refused=7 / Don't know=9 or 99 still present as numeric codes)
+4) Target Missingness & Survey Recall Non-Participation:
+   - BMXBMI is missing for 1,461 of 6,247 adults (23.39%).
+   - Day 1 dietary variables are missing for ~38.3% and Day 2 for ~44.9% due to recall non-participation/unreliability.
+5) Sleep Boundary Censoring & Age Top-Coding:
+   - 85 records have censored sleep values (2=<3h, 14=>=14h); 414 adults are top-coded at age 80.
+6) High Collinearity & Structural Skip-Pattern Missingness:
+   - 81+ columns have >70% missingness (skip-pattern follow-ups and constant DRQSDT* flags); Day 1 & Day 2 fatty acids are highly collinear.
+
+----------------------------------------------------------------------------------------
+9. RECOMMENDATIONS FOR NEXT ML DEVELOPMENT PHASE (PREPROCESSING & MODELING)
+----------------------------------------------------------------------------------------
+1) Fix Encoding Artifacts in Preprocessing (Fit on Training Split Only):
+   - Convert ~5.3976e-79 values in dietary columns to 0.0 (not NaN); convert residual NHANES codes (7/9/99) in
+     DBQ095Z, DBD100, DRQSPREP, DR1STY, DRQSDIET, DR1_300, DR1TWSZ, DRD340, DRD360, DR2_300, DR2TWSZ to NaN.
+   - Revisit PAQ zero-activity handling (or treat missing vigorous/moderate PA separately with missingness indicators)
+     instead of dropping participants with NaN in `Total_Activity_Minutes_Weekly`.
+2) Feature Filtering & Leakage Prevention:
+   - Drop SEQN, survey weights (WTDRD1, WTDR2D), interview/admin columns (DR1EXMER, DR1DBIH, DR1DRSTZ, etc.),
+     quality flags (Available_Condition_Responses), zero-variance columns, and >70% missing skip-pattern columns.
+   - If predicting BMI or obesity class, exclude BMXWT and BMXHT (deterministic inputs to BMXBMI).
+3) Feature Engineering & Skewness Handling:
+   - Create 2-day mean nutrient intake (averaging Day 1 and Day 2 when both are reliable, falling back to Day 1)
+     and energy-adjusted macronutrient ratios (% kcal from protein, carbs, fat, added sugar) + fiber per 1,000 kcal.
+   - Apply log1p or robust scaling to heavily right-skewed continuous features (PA minutes, sodium, water, alcohol, nutrients).
+   - Encode NHANES categoricals (RIAGENDR, DRQSDIET, Sedentary_Category, Sleep_Category, MCQ160* flags) cleanly
+     rather than treating integer category codes as continuous linear features.
+4) Missing Data Strategy:
+   - For supervised BMI/risk models, evaluate on participants with observed BMXBMI and use median/mode or iterative
+     imputation fit strictly on Training_dataset.csv, paired with explicit missingness indicator flags for dietary recall
+     and vigorous activity participation.
+========================================================================================

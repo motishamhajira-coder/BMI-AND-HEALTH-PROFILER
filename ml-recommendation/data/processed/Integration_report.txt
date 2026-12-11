@@ -1,0 +1,379 @@
+================================================================================
+NHANES DATASET INTEGRATION & VALIDATION REPORT
+================================================================================
+Base Dataset: DEMO_BMX_adults.csv (adults aged >= 20)
+Join Strategy: Sequential LEFT JOIN on SEQN (one-to-one validated)
+Missing Value Policy: Preserved as NaN (no zero-filling, no row/col drops)
+
+--------------------------------------------------------------------------------
+1. ORIGINAL DATASET SHAPES & SEQN CHECKS
+--------------------------------------------------------------------------------
+Dataset                               Rows   Cols  Unique SEQN  Missing SEQN  Dup SEQN
+DEMO_BMX_adults.csv                   7809      6         7809             0         0
+DR1TOT_L_reliable.csv                 6694    168         6694             0         0
+DR2TOT_L_reliable.csv                 5830     85         5830             0         0
+Medical_cleaned.csv                   7809     29         7809             0         0
+Physical_activity_cleaned.csv         8153     14         8153             0         0
+Sleep_cleaned.csv                     8501     10         8501             0         0
+Dietary_behaviour_cleaned.csv        11933      7        11933             0         0
+
+--------------------------------------------------------------------------------
+2. HORIZONTAL DIETARY INTEGRATION (DR1 + DR2) CHECK
+--------------------------------------------------------------------------------
+Participants in both DR1TOT_L_reliable and DR2TOT_L_reliable: 5828
+DR2-only participants present in adult base: 0
+Shared metadata columns (WTDRD1, WTDR2D, DRABF, DRDINT) identical across DR1 & DR2: True
+  - WTDRD1: 5828/5828 identical
+  - WTDR2D: 5828/5828 identical
+  - DRABF: 5828/5828 identical
+  - DRDINT: 5828/5828 identical
+Handling: Kept one clean copy of the 4 shared dietary metadata columns from Day 1 and merged all Day 2 nutrient/recall columns horizontally without _x/_y suffixes.
+
+--------------------------------------------------------------------------------
+3. SEQUENTIAL MERGE PROGRESS
+--------------------------------------------------------------------------------
+Merge Step                                Matched Base IDs     Rows    Cols
+Base: DEMO_BMX_adults.csv                             7809     7809       6
++ DR1TOT_L_reliable.csv (Day 1)                       4798     7809     173
++ DR2TOT_L_reliable.csv (Day 2)                       4285     7809     253
++ Medical_cleaned.csv                                 7809     7809     281
++ Physical_activity_cleaned.csv                       7809     7809     294
++ Sleep_cleaned.csv                                   7809     7809     303
++ Dietary_behaviour_cleaned.csv                       7809     7809     309
+
+--------------------------------------------------------------------------------
+4. FINAL INTEGRATION VALIDATION
+--------------------------------------------------------------------------------
+Final Integrated Shape: (7809, 309)
+Unique SEQN Values: 7809
+Duplicate SEQN Values: 0
+Missing SEQN Values: 0
+Base Participants Retained: 7809 / 7809
+Exact Row Count Preserved: True
+Exact SEQN Set Preserved: True
+All Validations Passed: True
+
+--------------------------------------------------------------------------------
+5. PARTICIPANT-LEVEL 80:20 TRAIN-TEST SPLIT VERIFICATION
+--------------------------------------------------------------------------------
+random_state: 42, test_size: 0.2
+Training Dataset Shape: (6247, 309) (80.00%)
+Testing Dataset Shape:  (1562, 309) (20.00%)
+Overlapping SEQNs between Train & Test: 0
+Train Duplicate SEQNs: 0
+Test Duplicate SEQNs:  0
+Union equals Full Integrated SEQNs: True
+
+--------------------------------------------------------------------------------
+6. COLUMN-WISE MISSING VALUE REPORT (ALL INTEGRATED COLUMNS)
+--------------------------------------------------------------------------------
+Column                                      Missing Count   Missing %
+SEQN                                                    0       0.00%
+RIDAGEYR                                                0       0.00%
+RIAGENDR                                                0       0.00%
+BMXWT                                                1826      23.38%
+BMXHT                                                1812      23.20%
+BMXBMI                                               1839      23.55%
+WTDRD1                                               3011      38.56%
+WTDR2D                                               3011      38.56%
+DR1DRSTZ                                             3011      38.56%
+DR1EXMER                                             3011      38.56%
+DRABF                                                3011      38.56%
+DRDINT                                               3011      38.56%
+DR1DBIH                                              3300      42.26%
+DR1DAY                                               3011      38.56%
+DR1LANG                                              3016      38.62%
+DR1MRESP                                             3017      38.63%
+DR1HELP                                              3017      38.63%
+DBQ095Z                                              3011      38.56%
+DBD100                                               4258      54.53%
+DRQSPREP                                             3011      38.56%
+DR1STY                                               3011      38.56%
+DR1SKY                                               6810      87.21%
+DRQSDIET                                             3011      38.56%
+DRQSDT1                                              7397      94.72%
+DRQSDT2                                              7742      99.14%
+DRQSDT3                                              7713      98.77%
+DRQSDT4                                              7766      99.45%
+DRQSDT5                                              7807      99.97%
+DRQSDT6                                              7802      99.91%
+DRQSDT7                                              7716      98.81%
+DRQSDT8                                              7793      99.80%
+DRQSDT9                                              7740      99.12%
+DRQSDT10                                             7777      99.59%
+DRQSDT11                                             7784      99.68%
+DRQSDT12                                             7796      99.83%
+DRQSDT91                                             7679      98.34%
+DR1TNUMF                                             3011      38.56%
+DR1TKCAL                                             3011      38.56%
+DR1TPROT                                             3011      38.56%
+DR1TCARB                                             3011      38.56%
+DR1TSUGR                                             3011      38.56%
+DR1TFIBE                                             3011      38.56%
+DR1TTFAT                                             3011      38.56%
+DR1TSFAT                                             3011      38.56%
+DR1TMFAT                                             3011      38.56%
+DR1TPFAT                                             3011      38.56%
+DR1TCHOL                                             3011      38.56%
+DR1TATOC                                             3011      38.56%
+DR1TATOA                                             3011      38.56%
+DR1TRET                                              3011      38.56%
+DR1TVARA                                             3011      38.56%
+DR1TACAR                                             3011      38.56%
+DR1TBCAR                                             3011      38.56%
+DR1TCRYP                                             3011      38.56%
+DR1TLYCO                                             3011      38.56%
+DR1TLZ                                               3011      38.56%
+DR1TVB1                                              3011      38.56%
+DR1TVB2                                              3011      38.56%
+DR1TNIAC                                             3011      38.56%
+DR1TVB6                                              3011      38.56%
+DR1TFOLA                                             3011      38.56%
+DR1TFA                                               3011      38.56%
+DR1TFF                                               3011      38.56%
+DR1TFDFE                                             3011      38.56%
+DR1TCHL                                              3011      38.56%
+DR1TVB12                                             3011      38.56%
+DR1TB12A                                             3011      38.56%
+DR1TVC                                               3011      38.56%
+DR1TVD                                               3011      38.56%
+DR1TVK                                               3011      38.56%
+DR1TCALC                                             3011      38.56%
+DR1TPHOS                                             3011      38.56%
+DR1TMAGN                                             3011      38.56%
+DR1TIRON                                             3011      38.56%
+DR1TZINC                                             3011      38.56%
+DR1TCOPP                                             3011      38.56%
+DR1TSODI                                             3011      38.56%
+DR1TPOTA                                             3011      38.56%
+DR1TSELE                                             3011      38.56%
+DR1TCAFF                                             3011      38.56%
+DR1TTHEO                                             3011      38.56%
+DR1TALCO                                             3011      38.56%
+DR1TMOIS                                             3011      38.56%
+DR1TS040                                             3011      38.56%
+DR1TS060                                             3011      38.56%
+DR1TS080                                             3011      38.56%
+DR1TS100                                             3011      38.56%
+DR1TS120                                             3011      38.56%
+DR1TS140                                             3011      38.56%
+DR1TS160                                             3011      38.56%
+DR1TS180                                             3011      38.56%
+DR1TM161                                             3011      38.56%
+DR1TM181                                             3011      38.56%
+DR1TM201                                             3011      38.56%
+DR1TM221                                             3011      38.56%
+DR1TP182                                             3011      38.56%
+DR1TP183                                             3011      38.56%
+DR1TP184                                             3011      38.56%
+DR1TP204                                             3011      38.56%
+DR1TP205                                             3011      38.56%
+DR1TP225                                             3011      38.56%
+DR1TP226                                             3011      38.56%
+DR1_300                                              3011      38.56%
+DR1_320Z                                             3011      38.56%
+DR1_330Z                                             3011      38.56%
+DR1BWATZ                                             3011      38.56%
+DR1TWSZ                                              3011      38.56%
+DRD340                                               3023      38.71%
+DRD350A                                              5343      68.42%
+DRD350AQ                                             7578      97.04%
+DRD350B                                              5343      68.42%
+DRD350BQ                                             7372      94.40%
+DRD350C                                              5343      68.42%
+DRD350CQ                                             7762      99.40%
+DRD350D                                              5343      68.42%
+DRD350DQ                                             7530      96.43%
+DRD350E                                              5343      68.42%
+DRD350EQ                                             7627      97.67%
+DRD350F                                              5343      68.42%
+DRD350FQ                                             7601      97.34%
+DRD350G                                              5343      68.42%
+DRD350GQ                                             7483      95.83%
+DRD350H                                              5343      68.42%
+DRD350HQ                                             5635      72.16%
+DRD350I                                              5344      68.43%
+DRD350IQ                                             7611      97.46%
+DRD350J                                              5344      68.43%
+DRD350JQ                                             7798      99.86%
+DRD350K                                              5344      68.43%
+DRD360                                               3022      38.70%
+DRD370A                                              4408      56.45%
+DRD370AQ                                             7321      93.75%
+DRD370B                                              4408      56.45%
+DRD370BQ                                             6203      79.43%
+DRD370C                                              4408      56.45%
+DRD370CQ                                             7761      99.39%
+DRD370D                                              4408      56.45%
+DRD370DQ                                             7508      96.15%
+DRD370E                                              4408      56.45%
+DRD370EQ                                             7192      92.10%
+DRD370F                                              4408      56.45%
+DRD370FQ                                             7685      98.41%
+DRD370G                                              4408      56.45%
+DRD370GQ                                             7603      97.36%
+DRD370H                                              4408      56.45%
+DRD370HQ                                             7740      99.12%
+DRD370I                                              4408      56.45%
+DRD370IQ                                             7744      99.17%
+DRD370J                                              4408      56.45%
+DRD370JQ                                             7798      99.86%
+DRD370K                                              4408      56.45%
+DRD370KQ                                             7657      98.05%
+DRD370L                                              4408      56.45%
+DRD370LQ                                             7795      99.82%
+DRD370M                                              4408      56.45%
+DRD370MQ                                             6142      78.65%
+DRD370N                                              4408      56.45%
+DRD370NQ                                             7615      97.52%
+DRD370O                                              4408      56.45%
+DRD370OQ                                             7734      99.04%
+DRD370P                                              4408      56.45%
+DRD370PQ                                             7805      99.95%
+DRD370Q                                              4408      56.45%
+DRD370QQ                                             7766      99.45%
+DRD370R                                              4408      56.45%
+DRD370RQ                                             7679      98.34%
+DRD370S                                              4408      56.45%
+DRD370SQ                                             7719      98.85%
+DRD370T                                              4408      56.45%
+DRD370TQ                                             6990      89.51%
+DRD370U                                              4408      56.45%
+DRD370UQ                                             7705      98.67%
+DRD370V                                              4408      56.45%
+DR2DRSTZ                                             3524      45.13%
+DR2EXMER                                             3524      45.13%
+DR2DBIH                                              3768      48.25%
+DR2DAY                                               3524      45.13%
+DR2LANG                                              3524      45.13%
+DR2MRESP                                             3524      45.13%
+DR2HELP                                              3524      45.13%
+DR2TNUMF                                             3524      45.13%
+DR2STY                                               3524      45.13%
+DR2SKY                                               6884      88.15%
+DR2TKCAL                                             3524      45.13%
+DR2TPROT                                             3524      45.13%
+DR2TCARB                                             3524      45.13%
+DR2TSUGR                                             3524      45.13%
+DR2TFIBE                                             3524      45.13%
+DR2TTFAT                                             3524      45.13%
+DR2TSFAT                                             3524      45.13%
+DR2TMFAT                                             3524      45.13%
+DR2TPFAT                                             3524      45.13%
+DR2TCHOL                                             3524      45.13%
+DR2TATOC                                             3524      45.13%
+DR2TATOA                                             3524      45.13%
+DR2TRET                                              3524      45.13%
+DR2TVARA                                             3524      45.13%
+DR2TACAR                                             3524      45.13%
+DR2TBCAR                                             3524      45.13%
+DR2TCRYP                                             3524      45.13%
+DR2TLYCO                                             3524      45.13%
+DR2TLZ                                               3524      45.13%
+DR2TVB1                                              3524      45.13%
+DR2TVB2                                              3524      45.13%
+DR2TNIAC                                             3524      45.13%
+DR2TVB6                                              3524      45.13%
+DR2TFOLA                                             3524      45.13%
+DR2TFA                                               3524      45.13%
+DR2TFF                                               3524      45.13%
+DR2TFDFE                                             3524      45.13%
+DR2TCHL                                              3524      45.13%
+DR2TVB12                                             3524      45.13%
+DR2TB12A                                             3524      45.13%
+DR2TVC                                               3524      45.13%
+DR2TVD                                               3524      45.13%
+DR2TVK                                               3524      45.13%
+DR2TCALC                                             3524      45.13%
+DR2TPHOS                                             3524      45.13%
+DR2TMAGN                                             3524      45.13%
+DR2TIRON                                             3524      45.13%
+DR2TZINC                                             3524      45.13%
+DR2TCOPP                                             3524      45.13%
+DR2TSODI                                             3524      45.13%
+DR2TPOTA                                             3524      45.13%
+DR2TSELE                                             3524      45.13%
+DR2TCAFF                                             3524      45.13%
+DR2TTHEO                                             3524      45.13%
+DR2TALCO                                             3524      45.13%
+DR2TMOIS                                             3524      45.13%
+DR2TS040                                             3524      45.13%
+DR2TS060                                             3524      45.13%
+DR2TS080                                             3524      45.13%
+DR2TS100                                             3524      45.13%
+DR2TS120                                             3524      45.13%
+DR2TS140                                             3524      45.13%
+DR2TS160                                             3524      45.13%
+DR2TS180                                             3524      45.13%
+DR2TM161                                             3524      45.13%
+DR2TM181                                             3524      45.13%
+DR2TM201                                             3524      45.13%
+DR2TM221                                             3524      45.13%
+DR2TP182                                             3524      45.13%
+DR2TP183                                             3524      45.13%
+DR2TP184                                             3524      45.13%
+DR2TP204                                             3524      45.13%
+DR2TP205                                             3524      45.13%
+DR2TP225                                             3524      45.13%
+DR2TP226                                             3524      45.13%
+DR2_300                                              3524      45.13%
+DR2_320Z                                             3524      45.13%
+DR2_330Z                                             3524      45.13%
+DR2BWATZ                                             3524      45.13%
+DR2TWSZ                                              3524      45.13%
+MCQ010                                                  9       0.12%
+MCQ035                                               6429      82.33%
+MCQ040                                               6946      88.95%
+MCQ050                                               6946      88.95%
+AGQ030                                                  6       0.08%
+MCQ053                                                  6       0.08%
+MCQ160A                                                19       0.24%
+MCQ195                                               5778      73.99%
+MCQ160B                                                18       0.23%
+MCQ160C                                                36       0.46%
+MCQ160D                                                26       0.33%
+MCQ160E                                                15       0.19%
+MCQ160F                                                24       0.31%
+MCQ160M                                                22       0.28%
+MCQ170M                                              6779      86.81%
+MCQ160P                                                16       0.20%
+MCQ160L                                                15       0.19%
+MCQ170L                                              7439      95.26%
+MCQ550                                                 21       0.27%
+MCQ560                                                  9       0.12%
+MCQ220                                                  9       0.12%
+MCQ230A                                              6652      85.18%
+MCQ230B                                              7650      97.96%
+MCQ230C                                              7783      99.67%
+MCQ230D                                              7807      99.97%
+OSQ230                                               2122      27.17%
+Reported_Ever_Condition_Count                           1       0.01%
+Available_Condition_Responses                           0       0.00%
+PAD790Q                                              1719      22.01%
+PAD790U                                              1719      22.01%
+PAD800                                               1737      22.24%
+PAD810Q                                              4357      55.79%
+PAD810U                                              4357      55.79%
+PAD820                                               4369      55.95%
+PAD680                                                 92       1.18%
+Moderate_Activity_Weekly                             1719      22.01%
+Vigorous_Activity_Weekly                             4357      55.79%
+Moderate_Activity_Minutes_Weekly                     1737      22.24%
+Vigorous_Activity_Minutes_Weekly                     4370      55.96%
+Total_Activity_Minutes_Weekly                        4466      57.19%
+Sedentary_Category                                     92       1.18%
+SLQ300                                                152       1.95%
+SLQ310                                                115       1.47%
+SLD012                                                111       1.42%
+SLQ320                                                153       1.96%
+SLQ330                                                123       1.58%
+SLD013                                                112       1.43%
+Average_Sleep_Hours                                   140       1.79%
+Sleep_Estimate_Contains_Censored_Value                 83       1.06%
+Sleep_Category                                        140       1.79%
+DBQ301                                               4309      55.18%
+DBQ330                                               4310      55.19%
+DBQ930                                                 17       0.22%
+DBQ935                                                 15       0.19%
+DBQ940                                                 16       0.20%
+DBQ945                                                 16       0.20%
