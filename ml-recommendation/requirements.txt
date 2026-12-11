@@ -1,0 +1,12 @@
+create a virtual environment
+ python -m venv venv
+then,
+venv\Scripts\activate
+then install
+pip install pandas numpy matplotlib seaborn scikit-learn
+pip install pandas numpy pyreadstat jupyter
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn

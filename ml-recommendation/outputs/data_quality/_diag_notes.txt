@@ -1,0 +1,483 @@
+================================================================================
+VALUE LABELS FROM XPT (pyreadstat)
+================================================================================
+
+## DR1TOT_L.xpt columns=168
+  DBQ095Z: Type of table salt used
+    value_labels=None
+  DBD100: How often add salt to food at table
+    value_labels=None
+  DRQSPREP: Salt used in preparation?
+    value_labels=None
+  DR1STY: Salt used at table yesterday?
+    value_labels=None
+  DR1SKY: Type of salt used yesterday
+    value_labels=None
+  DRQSDIET: On special diet?
+    value_labels=None
+  DR1_300: Compare food consumed yesterday to usual
+    value_labels=None
+  DR1TWSZ: Tap water source
+    value_labels=None
+  DRD340: Shellfish eaten during past 30 days
+    value_labels=None
+  DRD360: Fish eaten during past 30 days
+    value_labels=None
+  DRD370Q: Swordfish eaten during past 30 days
+    value_labels=None
+  DRD370A: Breaded fish products eaten past 30 days
+    value_labels=None
+  DRD370AQ: # of times breaded fish products eaten
+    value_labels=None
+  DRD350A: Clams eaten during past 30 days
+    value_labels=None
+  DRD350AQ: # of times clams eaten in past 30 days
+    value_labels=None
+  DR1DRSTZ: Dietary recall status
+    value_labels=None
+
+## DR2TOT_L.xpt columns=85
+  DR2_300: Compare food consumed yesterday to usual
+    value_labels=None
+  DR2TWSZ: Tap water source
+    value_labels=None
+  DR2STY: Salt used at table yesterday?
+    value_labels=None
+  DR2SKY: Type of salt used yesterday
+    value_labels=None
+
+================================================================================
+SAS TINY FLOAT vs PYREADSTAT
+================================================================================
+
+## DR1TOT_L.xpt
+affected columns: 72
+col              pandas_art  py_zero   py_nan py_other
+WTDRD1                 2106     2106        0        0
+WTDR2D                  875      875        0        0
+DR1DBIH                   4        4        0        0
+DR1TNUMF                  3        3        0        0
+DR1TKCAL                  7        7        0        0
+DR1TPROT                  7        7        0        0
+DR1TCARB                  7        7        0        0
+DR1TSUGR                  7        7        0        0
+DR1TFIBE                 32       32        0        0
+DR1TTFAT                  7        7        0        0
+DR1TSFAT                  7        7        0        0
+DR1TMFAT                  7        7        0        0
+DR1TPFAT                  7        7        0        0
+DR1TCHOL                 48       48        0        0
+DR1TATOC                  9        9        0        0
+DR1TATOA               5631     5631        0        0
+DR1TRET                  52       52        0        0
+DR1TVARA                 17       17        0        0
+DR1TACAR                878      878        0        0
+DR1TBCAR                 51       51        0        0
+DR1TCRYP                461      461        0        0
+DR1TLYCO               1940     1940        0        0
+DR1TLZ                   42       42        0        0
+DR1TVB1                   7        7        0        0
+DR1TVB2                   7        7        0        0
+DR1TNIAC                  9        9        0        0
+DR1TVB6                   8        8        0        0
+DR1TFOLA                  8        8        0        0
+DR1TFA                  266      266        0        0
+DR1TFF                   25       25        0        0
+DR1TFDFE                  8        8        0        0
+DR1TCHL                   7        7        0        0
+DR1TVB12                 26       26        0        0
+DR1TB12A               4555     4555        0        0
+DR1TVC                   41       41        0        0
+DR1TVD                  178      178        0        0
+DR1TVK                    9        9        0        0
+DR1TCALC                  3        3        0        0
+DR1TPHOS                  7        7        0        0
+DR1TMAGN                  3        3        0        0
+DR1TIRON                  8        8        0        0
+DR1TZINC                  5        5        0        0
+DR1TCOPP                  3        3        0        0
+DR1TSODI                  3        3        0        0
+DR1TPOTA                  7        7        0        0
+DR1TSELE                  8        8        0        0
+DR1TCAFF               1370     1370        0        0
+DR1TTHEO               3223     3223        0        0
+DR1TALCO               5683     5683        0        0
+DR1TMOIS                  3        3        0        0
+DR1TS040                185      185        0        0
+DR1TS060                211      211        0        0
+DR1TS080                 83       83        0        0
+DR1TS100                 24       24        0        0
+DR1TS120                 21       21        0        0
+DR1TS140                  8        8        0        0
+DR1TS160                  8        8        0        0
+DR1TS180                  8        8        0        0
+DR1TM161                 13       13        0        0
+DR1TM181                  8        8        0        0
+DR1TM201                 22       22        0        0
+DR1TM221                781      781        0        0
+DR1TP182                  8        8        0        0
+DR1TP183                 11       11        0        0
+DR1TP184               2464     2464        0        0
+DR1TP204                 36       36        0        0
+DR1TP205                545      545        0        0
+DR1TP225                335      335        0        0
+DR1TP226               1472     1472        0        0
+DR1_320Z                894      894        0        0
+DR1_330Z               3130     3130        0        0
+DR1BWATZ               3981     3981        0        0
+cells exactly equal to truncated 5.397605e-79: 0
+
+## DR2TOT_L.xpt
+affected columns: 65
+col              pandas_art  py_zero   py_nan py_other
+WTDRD1                 2106     2106        0        0
+WTDR2D                  875      875        0        0
+DR2DBIH                   2        2        0        0
+DR2TKCAL                  1        1        0        0
+DR2TPROT                  4        4        0        0
+DR2TCARB                  1        1        0        0
+DR2TSUGR                  2        2        0        0
+DR2TFIBE                 22       22        0        0
+DR2TTFAT                  4        4        0        0
+DR2TSFAT                  4        4        0        0
+DR2TMFAT                  5        5        0        0
+DR2TPFAT                  4        4        0        0
+DR2TCHOL                 57       57        0        0
+DR2TATOC                  6        6        0        0
+DR2TATOA               5005     5005        0        0
+DR2TRET                  50       50        0        0
+DR2TVARA                 17       17        0        0
+DR2TACAR                762      762        0        0
+DR2TBCAR                 47       47        0        0
+DR2TCRYP                419      419        0        0
+DR2TLYCO               1634     1634        0        0
+DR2TLZ                   34       34        0        0
+DR2TVB1                   4        4        0        0
+DR2TVB2                   6        6        0        0
+DR2TNIAC                  1        1        0        0
+DR2TVB6                   4        4        0        0
+DR2TFOLA                  8        8        0        0
+DR2TFA                  263      263        0        0
+DR2TFF                   22       22        0        0
+DR2TFDFE                  8        8        0        0
+DR2TCHL                   3        3        0        0
+DR2TVB12                 31       31        0        0
+DR2TB12A               4059     4059        0        0
+DR2TVC                   42       42        0        0
+DR2TVD                  160      160        0        0
+DR2TVK                    7        7        0        0
+DR2TPHOS                  2        2        0        0
+DR2TIRON                  2        2        0        0
+DR2TPOTA                  1        1        0        0
+DR2TSELE                  6        6        0        0
+DR2TCAFF               1198     1198        0        0
+DR2TTHEO               2931     2931        0        0
+DR2TALCO               4989     4989        0        0
+DR2TS040                190      190        0        0
+DR2TS060                235      235        0        0
+DR2TS080                 98       98        0        0
+DR2TS100                 29       29        0        0
+DR2TS120                 25       25        0        0
+DR2TS140                  9        9        0        0
+DR2TS160                  4        4        0        0
+DR2TS180                  8        8        0        0
+DR2TM161                 10       10        0        0
+DR2TM181                  5        5        0        0
+DR2TM201                 21       21        0        0
+DR2TM221                656      656        0        0
+DR2TP182                  4        4        0        0
+DR2TP183                  7        7        0        0
+DR2TP184               2066     2066        0        0
+DR2TP204                 38       38        0        0
+DR2TP205                442      442        0        0
+DR2TP225                304      304        0        0
+DR2TP226               1275     1275        0        0
+DR2_320Z                765      765        0        0
+DR2_330Z               2754     2754        0        0
+DR2BWATZ               3503     3503        0        0
+cells exactly equal to truncated 5.397605e-79: 0
+
+================================================================================
+PHYSICAL ACTIVITY RAW vs CLEANED
+================================================================================
+PAQ columns: SEQN, PAD790Q, PAD790U, PAD800, PAD810Q, PAD810U, PAD820, PAD680
+value labels of interest:
+  PAD790Q label=Frequency of moderate LTPA
+    values=None
+  PAD790U label=Moderate LTPA unit (day/week/month/year)
+    values=None
+  PAD800 label=Minutes moderate LTPA
+    values=None
+  PAD810Q label=Frequency of vigorous LTPA
+    values=None
+  PAD810U label=Vigorous LTPA unit (day/week/month/year)
+    values=None
+  PAD820 label=Minutes vigorous LTPA
+    values=None
+  PAD680 label=Minutes sedentary activity
+    values=None
+
+PAD790Q: pandas artifact=1696 pyreadstat at those rows: zero=1696 nan=0 other=0
+  pyreadstat top values:
+0.0    1696
+3.0    1416
+2.0    1356
+1.0    1343
+5.0     722
+4.0     719
+7.0     524
+6.0     211
+  cleaned: n=8153 missing=1763 zeros=0 min=1.0
+
+PAD800: pandas artifact=0 pyreadstat at those rows: zero=0 nan=0 other=0
+  pyreadstat top values:
+60.0     1797
+NaN      1763
+30.0     1504
+120.0     663
+45.0      550
+20.0      378
+90.0      285
+15.0      250
+  cleaned: n=8153 missing=1782 zeros=0 min=1.0
+
+PAD810Q: pandas artifact=4413 pyreadstat at those rows: zero=4413 nan=0 other=0
+  pyreadstat top values:
+0.0    4413
+1.0    1286
+2.0    1054
+3.0     641
+4.0     294
+5.0     209
+7.0      87
+6.0      83
+  cleaned: n=8153 missing=4467 zeros=0 min=1.0
+
+PAD820: pandas artifact=0 pyreadstat at those rows: zero=0 nan=0 other=0
+  pyreadstat top values:
+NaN      4466
+60.0     1064
+30.0      909
+120.0     364
+45.0      262
+20.0      212
+15.0      190
+90.0      145
+  cleaned: n=8153 missing=4480 zeros=0 min=1.0
+
+PAD680: pandas artifact=8 pyreadstat at those rows: zero=8 nan=0 other=0
+  pyreadstat top values:
+240.0    1130
+360.0     983
+180.0     905
+300.0     905
+480.0     896
+120.0     742
+600.0     674
+720.0     432
+  cleaned: n=8153 missing=96 zeros=0 min=1.0
+
+Training PA mins describe:
+       Moderate_Activity_Minutes_Weekly  Vigorous_Activity_Minutes_Weekly  Total_Activity_Minutes_Weekly
+count                       4856.000000                       2758.000000                    2682.000000
+mean                         283.411548                        161.963228                     488.368287
+std                          456.482811                        344.164518                     706.425793
+min                            0.192308                          0.192308                       1.634615
+25%                           70.000000                         30.000000                     160.000000
+50%                          180.000000                         60.000000                     300.000000
+75%                          315.000000                        180.000000                     540.000000
+max                         6300.000000                       5040.000000                    7980.000000
+training zeros moderate mins=0
+training zeros vigorous mins=0
+training zeros total mins=0
+TRAIN PAD790Q: raw_zero=1337 of which clean is NaN=1337 clean is 0=0
+TRAIN PAD810Q: raw_zero=3440 of which clean is NaN=3440 clean is 0=0
+TRAIN PAD680: raw_zero=7 of which clean is NaN=7 clean is 0=0
+
+================================================================================
+TRAINING VALUE COUNTS FOR NONRESPONSE CANDIDATES
+================================================================================
+
+DBQ095Z unique=5 missing=2393
+DBQ095Z
+1.0     2730
+2.0       76
+3.0       47
+4.0      994
+99.0       7
+NaN     2393
+
+DBD100 unique=4 missing=3394
+DBD100
+1.0    1387
+2.0     952
+3.0     507
+9.0       7
+NaN    3394
+
+DRQSPREP unique=5 missing=2393
+DRQSPREP
+1.0     354
+2.0     731
+3.0    1235
+4.0    1507
+9.0      27
+NaN    2393
+
+DR1STY unique=3 missing=2393
+DR1STY
+1.0     797
+2.0    3051
+9.0       6
+NaN    2393
+
+DR1SKY unique=4 missing=5450
+DR1SKY
+1.0      757
+2.0       22
+3.0       15
+99.0       3
+NaN     5450
+
+DRQSDIET unique=3 missing=2393
+DRQSDIET
+1.0     623
+2.0    3228
+9.0       3
+NaN    2393
+
+DR1_300 unique=4 missing=2393
+DR1_300
+1.0     201
+2.0    3169
+3.0     470
+9.0      14
+NaN    2393
+
+DR1TWSZ unique=4 missing=2393
+DR1TWSZ
+1.0     2576
+4.0      733
+91.0     471
+99.0      74
+NaN     2393
+
+DRD340 unique=4 missing=2403
+DRD340
+1.0    1972
+2.0    1862
+7.0       5
+9.0       5
+NaN    2403
+
+DRD360 unique=4 missing=2403
+DRD360
+1.0    2710
+2.0    1128
+7.0       4
+9.0       2
+NaN    2403
+
+DR2_300 unique=4 missing=2807
+DR2_300
+1.0     209
+2.0    2854
+3.0     373
+9.0       4
+NaN    2807
+
+DR2TWSZ unique=4 missing=2807
+DR2TWSZ
+1.0     2307
+4.0      651
+91.0     418
+99.0      64
+NaN     2807
+
+DR2STY unique=2 missing=2807
+DR2STY
+1.0     729
+2.0    2711
+NaN    2807
+
+DR2SKY unique=3 missing=5518
+DR2SKY
+1.0     693
+2.0      28
+3.0       8
+NaN    5518
+
+DRD370Q unique=2 missing=3537
+DRD370Q
+1.0      34
+2.0    2676
+NaN    3537
+
+================================================================================
+DRD370* / DRD350* UNIQUE COUNTS IN TRAINING
+================================================================================
+Column_Name                              Description         Feature_Kind Data_Type  Unique_Values  Missing_Percentage Consider_for_ML
+    DRD350A          Clams eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350AQ   # of times clams eaten in past 30 days            Numerical   float64              7               97.04              No
+    DRD350B          Crabs eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350BQ   # of times crabs eaten in past 30 days            Numerical   float64              9               94.40              No
+    DRD350C       Crayfish eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350CQ   # of times crayfish eaten past 30 days            Numerical   float64              3               99.40              No
+    DRD350D       Lobsters eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350DQ   # of times lobsters eaten past 30 days            Numerical   float64              6               96.43              No
+    DRD350E        Mussels eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350EQ # of times mussels eaten in past 30 days            Numerical   float64              4               97.67              No
+    DRD350F        Oysters eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350FQ # of times oysters eaten in past 30 days            Numerical   float64              9               97.34              No
+    DRD350G       Scallops eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350GQ   # of times scallops eaten past 30 days            Numerical   float64              6               95.83              No
+    DRD350H         Shrimp eaten during past 30 days Binary / Categorical   float64              2               68.42             Yes
+   DRD350HQ  # of times shrimp eaten in past 30 days            Numerical   float64             16               72.16              No
+    DRD350I       Other shellfish eaten past 30 days Binary / Categorical   float64              2               68.43             Yes
+   DRD350IQ         # of times other shellfish eaten            Numerical   float64             10               97.46              No
+    DRD350J  Other unknown shellfish eaten past 30 d Binary / Categorical   float64              2               68.43             Yes
+   DRD350JQ # of times other unknown shellfish eaten            Numerical   float64              3               99.86              No
+    DRD350K  Refused on shellfish eaten past 30 days Binary / Categorical   float64              1               68.43              No
+    DRD370A Breaded fish products eaten past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370AQ   # of times breaded fish products eaten            Numerical   float64             12               93.75              No
+    DRD370B           Tuna eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370BQ    # of times tuna eaten in past 30 days            Numerical   float64             18               79.43              No
+    DRD370C           Bass eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370CQ    # of times bass eaten in past 30 days            Numerical   float64              6               99.39              No
+    DRD370D        Catfish eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370DQ # of times catfish eaten in past 30 days            Numerical   float64             11               96.15              No
+    DRD370E            Cod eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370EQ     # of times cod eaten in past 30 days            Numerical   float64             13               92.10              No
+    DRD370F       Flatfish eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370FQ   # of times flatfish eaten past 30 days            Numerical   float64              9               98.41              No
+    DRD370G        Haddock eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370GQ # of times haddock eaten in past 30 days            Numerical   float64              8               97.36              No
+    DRD370H       Mackerel eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370HQ   # of times mackerel eaten past 30 days            Numerical   float64              7               99.12              No
+    DRD370I          Perch eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370IQ   # of times perch eaten in past 30 days            Numerical   float64              5               99.17              No
+    DRD370J           Pike eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370JQ    # of times pike eaten in past 30 days            Numerical   float64              4               99.86              No
+    DRD370K        Pollock eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370KQ # of times pollock eaten in past 30 days            Numerical   float64             10               98.05              No
+    DRD370L          Porgy eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370LQ   # of times porgy eaten in past 30 days            Numerical   float64              5               99.82              No
+    DRD370M         Salmon eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370MQ  # of times salmon eaten in past 30 days            Numerical   float64             17               78.65              No
+    DRD370N       Sardines eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370NQ   # of times sardines eaten past 30 days            Numerical   float64             14               97.52              No
+    DRD370O       Sea bass eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370OQ   # of times sea bass eaten past 30 days            Numerical   float64              5               99.04              No
+    DRD370P          Shark eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370PQ   # of times shark eaten in past 30 days            Numerical   float64              3               99.95              No
+    DRD370Q      Swordfish eaten during past 30 days            Numerical   float64              2               56.45             Yes
+   DRD370QQ  # of times swordfish eaten past 30 days            Numerical   float64              3               99.45              No
+    DRD370R          Trout eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370RQ   # of times trout eaten in past 30 days            Numerical   float64              8               98.34              No
+    DRD370S        Walleye eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370SQ # of times walleye eaten in past 30 days            Numerical   float64              5               98.85              No
+    DRD370T     Other fish eaten during past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370TQ # of times other fish eaten past 30 days            Numerical   float64             19               89.51              No
+    DRD370U Other unknown fish eaten in past 30 days Binary / Categorical   float64              2               56.45             Yes
+   DRD370UQ      # of times other unknown fish eaten            Numerical   float64              6               98.67              No
+    DRD370V       Refused on fish eaten past 30 days Binary / Categorical   float64              2               56.45             Yes
