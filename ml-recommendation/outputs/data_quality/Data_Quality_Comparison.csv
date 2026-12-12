@@ -1,0 +1,431 @@
+Issue,Dataset,Column,Change_Type,Original_Value,Corrected_Value,Affected_Cells,Reason
+SAS tiny-float artifact,Integrated,WTDR2D,Artifact -> 0.0,5.397605346934028e-79,0.0,513,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1DBIH,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TNUMF,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TKCAL,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TPROT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCARB,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TSUGR,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,12,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TTFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TSFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TMFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TPFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,23,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TATOC,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,4160,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,40,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,14,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,587,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,22,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,300,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,1371,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,20,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVB1,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVB2,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TNIAC,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVB6,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TFOLA,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,230,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TFF,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TFDFE,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCHL,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,18,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,3441,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,37,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,132,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TVK,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCALC,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TPHOS,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TMAGN,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TIRON,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TZINC,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCOPP,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TSODI,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TPOTA,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TSELE,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,597,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,2317,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,3792,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TMOIS,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,121,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,158,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,67,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS100,Artifact -> 0.0,5.397605346934028e-79,0.0,21,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS120,Artifact -> 0.0,5.397605346934028e-79,0.0,18,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS140,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS160,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TS180,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TM161,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TM181,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TM201,Artifact -> 0.0,5.397605346934028e-79,0.0,13,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,559,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP182,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP183,Artifact -> 0.0,5.397605346934028e-79,0.0,9,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,1802,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,29,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,384,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,232,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,1034,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,591,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,2108,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR1BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,2875,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2DBIH,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TKCAL,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TPROT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TCARB,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TSUGR,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,8,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TTFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TSFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TMFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TPFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,32,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TATOC,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,3751,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,34,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,13,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,481,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,25,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,247,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,1133,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,17,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVB1,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVB2,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TNIAC,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVB6,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TFOLA,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,239,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TFF,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TFDFE,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TCHL,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,24,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,3141,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,29,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,119,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TVK,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TPHOS,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TIRON,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TPOTA,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TSELE,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,512,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,2134,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,3447,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,120,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,170,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,80,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS100,Artifact -> 0.0,5.397605346934028e-79,0.0,22,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS120,Artifact -> 0.0,5.397605346934028e-79,0.0,20,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS140,Artifact -> 0.0,5.397605346934028e-79,0.0,8,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS160,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TS180,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TM161,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TM181,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TM201,Artifact -> 0.0,5.397605346934028e-79,0.0,16,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,480,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP182,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP183,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,1528,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,34,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,315,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,213,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,898,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,512,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,1903,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Integrated,DR2BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,2606,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact (summary),Integrated,(134 columns),Total artifact cells,5.397605346934028e-79,0.0,52246,All artifact columns confined to DR1/DR2 dietary variables (incl. WTDR2D).
+SAS tiny-float artifact,Training,WTDR2D,Artifact -> 0.0,5.397605346934028e-79,0.0,414,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1DBIH,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TNUMF,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TKCAL,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TPROT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCARB,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TSUGR,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,11,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TTFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TSFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TMFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TPFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,21,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TATOC,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,3343,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,34,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,13,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,469,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,16,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,242,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,1112,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,18,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVB1,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVB2,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TNIAC,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVB6,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TFOLA,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,176,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TFF,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TFDFE,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCHL,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,17,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,2784,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,32,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,111,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TVK,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCALC,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TPHOS,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TMAGN,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TIRON,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TZINC,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCOPP,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TSODI,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TPOTA,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TSELE,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,492,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,1888,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,3029,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TMOIS,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,97,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,130,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,52,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS100,Artifact -> 0.0,5.397605346934028e-79,0.0,21,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS120,Artifact -> 0.0,5.397605346934028e-79,0.0,18,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS140,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS160,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TS180,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TM161,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TM181,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TM201,Artifact -> 0.0,5.397605346934028e-79,0.0,13,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,449,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP182,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP183,Artifact -> 0.0,5.397605346934028e-79,0.0,9,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,1462,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,28,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,308,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,182,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,824,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,482,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,1715,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR1BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,2293,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2DBIH,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TKCAL,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TPROT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TCARB,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TSUGR,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TTFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TSFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TMFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TPFAT,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,26,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TATOC,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,3013,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,24,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,11,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,392,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,19,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,200,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,927,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,13,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVB1,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVB2,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TNIAC,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVB6,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TFOLA,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,194,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TFF,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TFDFE,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TCHL,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,18,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,2530,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,24,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,95,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TVK,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TPHOS,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TIRON,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TPOTA,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TSELE,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,406,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,1714,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,2762,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,91,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,136,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,64,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS100,Artifact -> 0.0,5.397605346934028e-79,0.0,19,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS120,Artifact -> 0.0,5.397605346934028e-79,0.0,16,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS140,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS160,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TS180,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TM161,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TM181,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TM201,Artifact -> 0.0,5.397605346934028e-79,0.0,12,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,374,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP182,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP183,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,1211,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,27,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,261,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,166,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,739,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,411,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,1532,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Training,DR2BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,2094,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact (summary),Training,(134 columns),Total artifact cells,5.397605346934028e-79,0.0,42116,All artifact columns confined to DR1/DR2 dietary variables (incl. WTDR2D).
+SAS tiny-float artifact,Testing,WTDR2D,Artifact -> 0.0,5.397605346934028e-79,0.0,99,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1DBIH,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,817,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,118,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,58,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,259,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,54,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,657,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,21,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,105,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,429,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,763,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,24,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,28,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,15,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,110,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,340,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,76,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,50,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,210,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,109,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,393,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR1BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,582,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TFIBE,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TCHOL,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TATOC,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TATOA,Artifact -> 0.0,5.397605346934028e-79,0.0,738,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TRET,Artifact -> 0.0,5.397605346934028e-79,0.0,10,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVARA,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TACAR,Artifact -> 0.0,5.397605346934028e-79,0.0,89,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TBCAR,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TCRYP,Artifact -> 0.0,5.397605346934028e-79,0.0,47,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TLYCO,Artifact -> 0.0,5.397605346934028e-79,0.0,206,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TLZ,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVB2,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TFOLA,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TFA,Artifact -> 0.0,5.397605346934028e-79,0.0,45,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TFF,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TFDFE,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVB12,Artifact -> 0.0,5.397605346934028e-79,0.0,6,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TB12A,Artifact -> 0.0,5.397605346934028e-79,0.0,611,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVC,Artifact -> 0.0,5.397605346934028e-79,0.0,5,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVD,Artifact -> 0.0,5.397605346934028e-79,0.0,24,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TVK,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TCAFF,Artifact -> 0.0,5.397605346934028e-79,0.0,106,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TTHEO,Artifact -> 0.0,5.397605346934028e-79,0.0,420,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TALCO,Artifact -> 0.0,5.397605346934028e-79,0.0,685,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS040,Artifact -> 0.0,5.397605346934028e-79,0.0,29,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS060,Artifact -> 0.0,5.397605346934028e-79,0.0,34,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS080,Artifact -> 0.0,5.397605346934028e-79,0.0,16,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS100,Artifact -> 0.0,5.397605346934028e-79,0.0,3,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS120,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS140,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TS180,Artifact -> 0.0,5.397605346934028e-79,0.0,2,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TM161,Artifact -> 0.0,5.397605346934028e-79,0.0,1,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TM201,Artifact -> 0.0,5.397605346934028e-79,0.0,4,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TM221,Artifact -> 0.0,5.397605346934028e-79,0.0,106,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TP184,Artifact -> 0.0,5.397605346934028e-79,0.0,317,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TP204,Artifact -> 0.0,5.397605346934028e-79,0.0,7,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TP205,Artifact -> 0.0,5.397605346934028e-79,0.0,54,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TP225,Artifact -> 0.0,5.397605346934028e-79,0.0,47,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2TP226,Artifact -> 0.0,5.397605346934028e-79,0.0,159,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2_320Z,Artifact -> 0.0,5.397605346934028e-79,0.0,101,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2_330Z,Artifact -> 0.0,5.397605346934028e-79,0.0,371,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact,Testing,DR2BWATZ,Artifact -> 0.0,5.397605346934028e-79,0.0,512,pandas XPORT decode of an exact zero; confirmed 0.0 in pyreadstat.
+SAS tiny-float artifact (summary),Testing,(74 columns),Total artifact cells,5.397605346934028e-79,0.0,10130,All artifact columns confined to DR1/DR2 dietary variables (incl. WTDR2D).
+Physical activity rebuild,PAQ_L (raw),PAD790Q,Code -> NaN,7777,NaN,10,7777 = Refused in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD790Q,Code -> NaN,9999,NaN,39,9999 = Don't know in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD800,Code -> NaN,9999,NaN,19,9999 = Don't know in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD810Q,Code -> NaN,7777,NaN,4,7777 = Refused in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD810Q,Code -> NaN,9999,NaN,36,9999 = Don't know in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD820,Code -> NaN,7777,NaN,1,7777 = Refused in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD820,Code -> NaN,9999,NaN,13,9999 = Don't know in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD680,Code -> NaN,7777,NaN,6,7777 = Refused in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),PAD680,Code -> NaN,9999,NaN,67,9999 = Don't know in the NHANES PAQ codebook.
+Physical activity rebuild,PAQ_L (raw),(all raw PA columns),Total missing codes removed,7777/9999,NaN,195,Raw PAQ missing codes cleaned before recalculation.
+Physical activity rebuild,Integrated,PAD790Q,NaN -> 0 (genuine zero restored),NaN,0,1660,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,PAD810Q,NaN -> 0 (genuine zero restored),NaN,0,4308,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,PAD680,NaN -> 0 (genuine zero restored),NaN,0,8,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,PAD790U,Recalculated,(previous value),(recalculated),1719,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Integrated,PAD810U,Recalculated,(previous value),(recalculated),4357,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Integrated,Moderate_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1660,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,Vigorous_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,4308,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,Moderate_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1660,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,Vigorous_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,4308,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,Total_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1565,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Integrated,Sedentary_Category,Recalculated,(previous value),(recalculated),8,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Training,PAD790Q,NaN -> 0 (genuine zero restored),NaN,0,1337,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,PAD810Q,NaN -> 0 (genuine zero restored),NaN,0,3440,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,PAD680,NaN -> 0 (genuine zero restored),NaN,0,7,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,PAD790U,Recalculated,(previous value),(recalculated),1378,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Training,PAD810U,Recalculated,(previous value),(recalculated),3478,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Training,Moderate_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1337,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,Vigorous_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,3440,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,Moderate_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1337,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,Vigorous_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,3440,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,Total_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,1262,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Training,Sedentary_Category,Recalculated,(previous value),(recalculated),7,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Testing,PAD790Q,NaN -> 0 (genuine zero restored),NaN,0,323,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,PAD810Q,NaN -> 0 (genuine zero restored),NaN,0,868,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,PAD680,NaN -> 0 (genuine zero restored),NaN,0,1,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,PAD790U,Recalculated,(previous value),(recalculated),341,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Testing,PAD810U,Recalculated,(previous value),(recalculated),879,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Physical activity rebuild,Testing,Moderate_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,323,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,Vigorous_Activity_Weekly,NaN -> 0 (genuine zero restored),NaN,0,868,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,Moderate_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,323,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,Vigorous_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,868,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,Total_Activity_Minutes_Weekly,NaN -> 0 (genuine zero restored),NaN,0,303,True zero was wrongly masked; zero frequency/duration reconstructed from PAQ_L.
+Physical activity rebuild,Testing,Sedentary_Category,Recalculated,(previous value),(recalculated),1,Weekly frequency/minutes/total/sedentary recomputed with genuine zeros preserved.
+Residual non-response code,Integrated,DBQ095Z,Code 99 -> NaN,99,NaN,8,Salt use: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DBD100,Code 9 -> NaN,9,NaN,8,Salt added at table frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRQSPREP,Code 9 -> NaN,9,NaN,33,Salt in preparation frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR1STY,Code 9 -> NaN,9,NaN,7,Salt used at table yesterday: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR1SKY,Code 99 -> NaN,99,NaN,5,Type of salt used yesterday: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRQSDIET,Code 9 -> NaN,9,NaN,3,On special diet: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR1_300,Code 9 -> NaN,9,NaN,15,Day 1 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR2_300,Code 9 -> NaN,9,NaN,5,Day 2 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR1TWSZ,Code 99 -> NaN,99,NaN,87,Tap water source (day 1): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DR2TWSZ,Code 99 -> NaN,99,NaN,74,Tap water source (day 2): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRD340,Code 7 -> NaN,7,NaN,5,Shellfish eaten past 30 days: code 7 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRD340,Code 9 -> NaN,9,NaN,6,Shellfish eaten past 30 days: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRD360,Code 7 -> NaN,7,NaN,4,Fish eaten past 30 days: code 7 is documented non-response (Refused/Don't know).
+Residual non-response code,Integrated,DRD360,Code 9 -> NaN,9,NaN,2,Fish eaten past 30 days: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DBQ095Z,Code 99 -> NaN,99,NaN,7,Salt use: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DBD100,Code 9 -> NaN,9,NaN,7,Salt added at table frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRQSPREP,Code 9 -> NaN,9,NaN,27,Salt in preparation frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR1STY,Code 9 -> NaN,9,NaN,6,Salt used at table yesterday: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR1SKY,Code 99 -> NaN,99,NaN,3,Type of salt used yesterday: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRQSDIET,Code 9 -> NaN,9,NaN,3,On special diet: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR1_300,Code 9 -> NaN,9,NaN,14,Day 1 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR2_300,Code 9 -> NaN,9,NaN,4,Day 2 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR1TWSZ,Code 99 -> NaN,99,NaN,74,Tap water source (day 1): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DR2TWSZ,Code 99 -> NaN,99,NaN,64,Tap water source (day 2): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRD340,Code 7 -> NaN,7,NaN,5,Shellfish eaten past 30 days: code 7 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRD340,Code 9 -> NaN,9,NaN,5,Shellfish eaten past 30 days: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRD360,Code 7 -> NaN,7,NaN,4,Fish eaten past 30 days: code 7 is documented non-response (Refused/Don't know).
+Residual non-response code,Training,DRD360,Code 9 -> NaN,9,NaN,2,Fish eaten past 30 days: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DBQ095Z,Code 99 -> NaN,99,NaN,1,Salt use: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DBD100,Code 9 -> NaN,9,NaN,1,Salt added at table frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DRQSPREP,Code 9 -> NaN,9,NaN,6,Salt in preparation frequency: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR1STY,Code 9 -> NaN,9,NaN,1,Salt used at table yesterday: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR1SKY,Code 99 -> NaN,99,NaN,2,Type of salt used yesterday: code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR1_300,Code 9 -> NaN,9,NaN,1,Day 1 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR2_300,Code 9 -> NaN,9,NaN,1,Day 2 intake vs usual: code 9 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR1TWSZ,Code 99 -> NaN,99,NaN,13,Tap water source (day 1): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DR2TWSZ,Code 99 -> NaN,99,NaN,10,Tap water source (day 2): code 99 is documented non-response (Refused/Don't know).
+Residual non-response code,Testing,DRD340,Code 9 -> NaN,9,NaN,1,Shellfish eaten past 30 days: code 9 is documented non-response (Refused/Don't know).
+Feature type correction,(feature metadata),DRD370Q,Metadata classification,Numerical,Binary / Categorical,1,"Only binary-coded column (non-null subset {1,2}) that was mislabeled Numerical due to 'Q' suffix."
+Dataset summary,Integrated,(all columns),Missing cells,1172275,1144187,28088,"Missing-cell total (increase from residual codes, decrease from restored PA zeros)."
+Dataset summary,Training,(all columns),Missing cells,935532,913072,22460,"Missing-cell total (increase from residual codes, decrease from restored PA zeros)."
+Dataset summary,Testing,(all columns),Missing cells,236743,231115,5628,"Missing-cell total (increase from residual codes, decrease from restored PA zeros)."
