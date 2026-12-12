@@ -1,0 +1,531 @@
+/* ==========================================================================
+   NutriPlate — layout.css
+   Mobile-first grid, kraft menu board, responsive breakpoints:
+   480px · 768px · 1024px · 1440px
+   ========================================================================== */
+
+/* Top persistent header bar (hidden during fullscreen intro) */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.75rem 1rem;
+  background-color: var(--forest);
+  color: var(--cream);
+  border-bottom: 2px solid rgba(201, 168, 118, 0.45);
+  transition: opacity var(--dur-mid) ease, transform var(--dur-mid) ease;
+}
+
+body[data-screen="intro"] .app-header {
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--cream);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--forest);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  color: var(--cream);
+  opacity: 0.88;
+}
+
+.header-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Main viewport */
+.app-main {
+  position: relative;
+  min-height: calc(100dvh - 64px);
+}
+
+body[data-screen="intro"] .app-main {
+  min-height: 100dvh;
+}
+
+/* Screen switching */
+.screen {
+  display: none;
+  width: 100%;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+/* -------------------- SCREEN 1: INTRO -------------------- */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: radial-gradient(circle at 50% 42%, var(--cream-light) 0%, var(--cream) 72%, #E8DCBA 100%);
+  overflow: hidden;
+}
+
+.intro-screen.is-active {
+  display: flex;
+}
+
+.intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 560px;
+  width: 100%;
+}
+
+.intro-sprite-wrap {
+  position: relative;
+  width: clamp(200px, 46vw, 310px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.intro-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.intro-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.intro-title-wrap {
+  margin-top: var(--space-3);
+  opacity: 0;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.15;
+}
+
+.intro-subtitle {
+  margin-top: 0.35rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  color: var(--forest-muted);
+}
+
+.intro-preload-dot {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  color: var(--forest-muted);
+}
+
+.intro-skip {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+/* -------------------- KRAFT CARDBOARD BOARD & MENU CARD -------------------- */
+.board-screen {
+  position: relative;
+  min-height: calc(100dvh - 64px);
+  padding: 0.75rem 3% 1.5rem;
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255, 253, 247, 0.25), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(140, 102, 50, 0.22), transparent 55%),
+    url("../assets/textures/kraft-board.svg");
+  background-size: auto, auto, 240px 240px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow-x: clip;
+}
+
+.board-screen.is-active {
+  display: flex;
+}
+
+.board-parallax-layer {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 18% 22%, rgba(47, 74, 58, 0.06) 0 120px, transparent 121px),
+    radial-gradient(circle at 86% 78%, rgba(47, 74, 58, 0.05) 0 150px, transparent 151px);
+  will-change: transform;
+}
+
+/* Menu book 3D perspective stage */
+.menu-book-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  perspective: 1500px;
+  z-index: 2;
+}
+
+.menu-card {
+  position: relative;
+  width: 100%;
+  background-color: var(--cream);
+  background-image: url("../assets/textures/menu-paper.svg");
+  background-size: 200px 200px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--forest);
+  box-shadow: var(--shadow-card);
+  padding: 0.55rem;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Double inner menu border */
+.menu-card-inner {
+  position: relative;
+  border: 1.5px solid rgba(47, 74, 58, 0.55);
+  border-radius: calc(var(--radius-lg) - 6px);
+  padding: 1.25rem 1rem 0;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.42) 0%, rgba(243, 235, 208, 0.25) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Landscape phones: keep card scrollable inside viewport so buttons stay reachable */
+@media (max-height: 540px) and (orientation: landscape) {
+  .board-screen {
+    align-items: flex-start;
+    padding-top: 0.75rem;
+  }
+
+  .menu-card-inner {
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+  }
+}
+
+.menu-page-head {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.menu-kicker {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--coral-text);
+  line-height: 1.1;
+}
+
+.menu-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--forest);
+  margin-top: 0.15rem;
+}
+
+.menu-subtitle {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--charcoal-soft);
+}
+
+/* Sticky footer inside menu card on mobile so primary action stays accessible */
+.menu-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin: var(--space-5) -1rem 0;
+  padding: 0.85rem 1rem max(0.95rem, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(243, 235, 208, 0.86) 0%, var(--cream) 28%);
+  border-top: 1px dashed rgba(47, 74, 58, 0.35);
+  border-radius: 0 0 calc(var(--radius-lg) - 6px) calc(var(--radius-lg) - 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.menu-footer-row {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+/* -------------------- SCREEN 4: SALAD LOADER -------------------- */
+.loader-screen {
+  min-height: calc(100dvh - 64px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4);
+  background: radial-gradient(circle at 50% 45%, var(--cream-light) 0%, var(--cream) 78%);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-screen.is-active {
+  display: flex;
+}
+
+.loader-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.salad-bowl-stage {
+  position: relative;
+  width: clamp(230px, 62vw, 340px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.salad-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.salad-garnish-layer {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.loader-caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  color: var(--forest);
+  min-height: 2.4rem;
+}
+
+/* -------------------- SCREEN 5: RESULTS DASHBOARD -------------------- */
+.results-screen {
+  min-height: calc(100dvh - 64px);
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(139, 174, 143, 0.16), transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(242, 121, 91, 0.12), transparent 38%),
+    var(--cream);
+  overflow-x: clip;
+}
+
+.results-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.results-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.results-left,
+.results-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.results-bottom {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lifestyle-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-2);
+}
+
+/* -------------------- BREAKPOINTS: 480px · 768px · 1024px · 1440px -------------------- */
+
+/* >= 480px (large phones) */
+@media (min-width: 480px) {
+  .menu-card-inner {
+    padding: 1.5rem 1.4rem 0;
+  }
+
+  .menu-footer {
+    margin-left: -1.4rem;
+    margin-right: -1.4rem;
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+  }
+
+  .menu-footer-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .results-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* >= 768px (tablet) */
+@media (min-width: 768px) {
+  .app-header {
+    padding: 0.85rem 1.75rem;
+  }
+
+  .board-screen {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .menu-book-stage {
+    max-width: 640px;
+  }
+
+  .menu-card {
+    padding: 0.75rem;
+  }
+
+  .menu-card-inner {
+    padding: 2rem 2rem 1.75rem;
+  }
+
+  .menu-footer {
+    position: static;
+    margin: var(--space-5) 0 0;
+    padding: var(--space-4) 0 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .results-screen {
+    padding: var(--space-6) var(--space-5) var(--space-7);
+  }
+
+  /* Tablet: charts and breakdown cards sit 2-up where space allows */
+  .results-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .lifestyle-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* >= 1024px (desktop split-screen) */
+@media (min-width: 1024px) {
+  .board-screen {
+    padding: 2.5rem 2rem;
+  }
+
+  .menu-book-stage {
+    max-width: 760px;
+  }
+
+  .menu-card-inner {
+    padding: 2.35rem 2.75rem 2rem;
+  }
+
+  .results-grid {
+    grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.38fr);
+    gap: var(--space-5);
+  }
+
+  .results-left {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+/* >= 1440px (wide desktop) */
+@media (min-width: 1440px) {
+  .results-shell {
+    max-width: 1360px;
+  }
+
+  .menu-book-stage {
+    max-width: 780px;
+  }
+}
