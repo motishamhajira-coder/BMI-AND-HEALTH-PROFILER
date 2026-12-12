@@ -1,0 +1,131 @@
+==============================================================================
+DATA QUALITY CORRECTION REPORT - STAGE 16
+==============================================================================
+Generated: 2026-12-12 18:20:58
+Module: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation
+
+OBJECTIVE
+  Repair the five verified data-quality issues in the NHANES-based recommendation
+  datasets without re-splitting, deleting originals, or performing feature selection
+  or model training.
+
+INPUTS
+  - Integrated: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\Integrated_NHANES_dataset.csv  shape=(7809, 309)
+  - Training: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\Training_dataset.csv  shape=(6247, 309)
+  - Testing: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\Testing_dataset.csv  shape=(1562, 309)
+  - Raw dietary: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\raw\DR1TOT_L.xpt, C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\raw\DR2TOT_L.xpt
+  - Raw physical activity: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\raw\PAQ_L.xpt
+  - Feature metadata: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\Feature_selection_report.csv
+
+OUTPUTS
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Corrected_Integrated_NHANES_dataset.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Corrected_Training_dataset.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Corrected_Testing_dataset.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Corrected_Physical_activity_dataset.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Feature_selection_report_corrected.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\outputs\data_quality\Data_Quality_Comparison.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\outputs\data_quality\High_Missing_Column_Decisions.csv
+  - C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\outputs\data_quality\Data_Quality_Correction_Report.txt
+
+==============================================================================
+STEP 1 - SAS TINY-FLOAT ARTIFACT (5.397605346934028e-79)
+==============================================================================
+  Artifact cells replaced with true 0.0: 104492
+  Purely dietary (DR1_*/DR2_*/WTDR2D): confirmed
+  Raw pyreadstat zero cross-check mismatches: 0
+  Note: the value is a pandas XPORT decode of an exact zero, not a missing value.
+        pyreadstat returns 0.0 at every artifact position.
+
+==============================================================================
+STEP 2 - PHYSICAL ACTIVITY REBUILD (PAQ_L.xpt)
+==============================================================================
+  Raw PAQ_L missing codes (7777/9999) removed: 195
+  Raw PAQ_L out-of-range values removed: 0
+  Raw PAQ_L genuine zeros preserved by pyreadstat: 6117
+  Dataset-level cells restored from NaN to genuine 0: 38954
+  Dataset-level cells set to NaN from missing/out-of-range: 0
+  Derived activity cells recalculated: 12168
+  Frequency >0 but unit missing/unknown in full PAQ_L (remain NaN): 0
+  Moderate freq>0 but duration missing in full PAQ_L (minutes NaN): 19
+  Vigorous freq>0 but duration missing in full PAQ_L (minutes NaN): 14
+  Unit conversion (consistent with prior methodology): D x7, W x1, M /4.345, Y /52.
+  Weekly minutes = weekly frequency x PAD800/PAD820; total = moderate + vigorous.
+  Sedentary_Category: PAD680 <240 Low, 240-480 Moderate, >480 High.
+
+==============================================================================
+STEP 3 - RESIDUAL NON-RESPONSE CODES (7/9/99)
+==============================================================================
+  Categorical cells recoded to NaN: 524
+  Variable-specific valid-code domains enforced:
+    DBQ095Z: valid=[1, 2, 3, 4, 91], missing->NaN=[99]
+    DBD100: valid=[1, 2, 3], missing->NaN=[7, 9]
+    DRQSPREP: valid=[1, 2, 3, 4], missing->NaN=[9]
+    DR1STY: valid=[1, 2], missing->NaN=[9]
+    DR1SKY: valid=[1, 2, 3, 91], missing->NaN=[99]
+    DRQSDIET: valid=[1, 2], missing->NaN=[9]
+    DR1_300: valid=[1, 2, 3], missing->NaN=[7, 9]
+    DR2_300: valid=[1, 2, 3], missing->NaN=[7, 9]
+    DR1TWSZ: valid=[1, 4, 91], missing->NaN=[99]
+    DR2TWSZ: valid=[1, 4, 91], missing->NaN=[99]
+    DRD340: valid=[1, 2], missing->NaN=[7, 9]
+    DRD360: valid=[1, 2], missing->NaN=[7, 9]
+  Preserved legitimate codes: DBQ095Z 91=Other, DR1SKY/DR2SKY 91=Other, DR1TWSZ/DR2TWSZ 91=Other.
+
+==============================================================================
+STEP 4 - FEATURE TYPE CORRECTION
+==============================================================================
+  DRD370Q: 'Numerical' -> 'Binary / Categorical'
+  Similar columns audited (binary-coded but labelled Numerical): []
+  Corrected metadata saved to Feature_selection_report_corrected.csv
+
+==============================================================================
+STEP 5 - HIGH-MISSINGNESS REVIEW (>70% missing)
+==============================================================================
+  Columns reviewed: 56
+    Transform: 49
+    Exclude from future model inputs: 4
+    Retain: 3
+  All columns physically retained in the corrected datasets; the decision only
+  guides future model-input eligibility. Full rationale in
+  High_Missing_Column_Decisions.csv.
+
+==============================================================================
+COMPLETENESS / VALIDATION CHECKS
+==============================================================================
+  [PASS] SAS artifacts removed: 0 tiny-value cells remaining
+  [PASS] Shapes/columns/order preserved: Integrated:(7809, 309); Training:(6247, 309); Testing:(1562, 309)
+  [PASS] Integrated SEQN unique & non-null: 7809 unique / 7809 rows
+  [PASS] Training SEQN unique & non-null: 6247 unique / 6247 rows
+  [PASS] Testing SEQN unique & non-null: 1562 unique / 1562 rows
+  [PASS] Train/test SEQN overlap = 0: 0 overlapping
+  [PASS] Train+test == integrated SEQN: union=7809, integrated=7809
+  [PASS] Training/Testing SEQN assignments unchanged: row order and memberships identical to originals
+  [PASS] Genuine PA zeros preserved: PAD790Q: raw=1660, corrected=1660; PAD810Q: raw=4308, corrected=4308; PAD680: raw=8, corrected=8
+  [PASS] PA missing codes removed: 7777/9999 absent from PA columns
+  [PASS] PA derived columns populated: non-empty derived activity/sedentary columns
+  [PASS] Residual codes removed; domains valid: all targeted columns now within documented valid codes
+  [PASS] DRD370Q binary type: values=[np.float64(1.0), np.float64(2.0)], Feature_Kind=Binary / Categorical
+  [PASS] Unrelated columns unchanged: no unexpected edits
+  [PASS] No new duplicate rows: duplicate-row counts unchanged
+
+PRESERVATION GUARANTEES
+  - Original datasets and scripts were not modified or deleted.
+  - Row counts and column order are unchanged for all three datasets.
+  - The 80:20 train/test split and SEQN assignments are unchanged.
+  - Only the targeted columns were modified; unrelated columns are byte-identical.
+
+UNRESOLVED / VERIFIED-NOT-AN-ISSUE NOTES
+  - DR1TBCAR contains one value of 7777 and DR1TSODI contains one value of 7777.
+    Both are inside documented valid ranges (0-62861 and 0-20006) and were left
+    unchanged; they are legitimate extreme intakes, not missing codes.
+  - DRQSDT7=7 (diabetic diet) and DRQSDT9=9 (low-carbohydrate diet) are documented
+    valid value-codes, not non-response; they were preserved.
+  - PA values with activity frequency >0 but a missing unit/duration remain NaN
+    because they cannot be reconstructed without assuming a unit/duration.
+  - 7777/9999 in DRD350*Q / DRD370*Q were not recoded globally, because 7/9 there
+    are legitimate counts; only the documented categorical variables were recoded.
+  - No unexpected out-of-domain values in the targeted categorical columns.
+
+==============================================================================
+END OF REPORT
+==============================================================================
