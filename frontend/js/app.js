@@ -59,7 +59,8 @@ function createInitialState() {
     results: {
       bmiResult: null,
       nutritionResult: null,
-      lifestyleResult: null
+      lifestyleResult: null,
+      recommendationResult: null
     }
   };
 }
@@ -188,9 +189,10 @@ async function handleHealthCalculate() {
   await runSaladLoader({
     taskPromise: () => api.runHealthAssessment(state.page1, state.page2),
     short: false,
-    onSuccess: ({ bmiResult, nutritionResult }) => {
+    onSuccess: ({ bmiResult, nutritionResult, recommendationResult }) => {
       state.results.bmiResult = bmiResult;
       state.results.nutritionResult = nutritionResult;
+      state.results.recommendationResult = recommendationResult || null;
       saveState();
       goTo('results');
     },
@@ -203,10 +205,27 @@ async function handleHealthCalculate() {
 async function handleLifestyleSubmit() {
   goTo('loader', { pushHistory: false });
   await runSaladLoader({
-    taskPromise: () => api.assessLifestyle(state.lifestyle),
+    taskPromise: async () => {
+      const lifestyleResult = await api.assessLifestyle(state.lifestyle);
+      let recommendationResult = null;
+      try {
+        recommendationResult = await api.generateRecommendations(
+          state.page1,
+          state.page2,
+          state.lifestyle,
+          state.results.bmiResult?.dailyCalories
+        );
+      } catch (err) {
+        console.warn('Recommendation refresh was unavailable; keeping the previous recommendations.', err);
+      }
+      return { lifestyleResult, recommendationResult };
+    },
     short: true,
-    onSuccess: (lifestyleResult) => {
+    onSuccess: ({ lifestyleResult, recommendationResult }) => {
       state.results.lifestyleResult = lifestyleResult;
+      if (recommendationResult) {
+        state.results.recommendationResult = recommendationResult;
+      }
       saveState();
       goTo('results');
     },

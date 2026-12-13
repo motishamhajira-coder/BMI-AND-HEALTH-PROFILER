@@ -159,6 +159,98 @@ export const mockApi = {
     };
   },
 
+  async generateRecommendations(payload) {
+    await delay(180);
+
+    const bmiPayload = payload.bmi || {};
+    const weightKg = bmiPayload.weightUnit === 'LBS' ? lbsToKg(bmiPayload.weight) : Number(bmiPayload.weight);
+    const heightCm = bmiPayload.heightUnit === 'FEET'
+      ? feetInchesToCm(Number(bmiPayload.height), Number(bmiPayload.heightInches || 0))
+      : Number(bmiPayload.height);
+    const heightM = heightCm / 100;
+    const bmi = Math.round((weightKg / (heightM * heightM)) * 100) / 100;
+    const band = classifyBmi(bmi);
+    const age = Number(bmiPayload.age);
+    const adult = age >= 20;
+
+    const items = [];
+    const add = (id, category, categoryLabel, text, priority, reason) => {
+      items.push({ id, category, categoryLabel, text, priority, reason });
+    };
+
+    const lifestyle = payload.lifestyle || {};
+    const conditions = lifestyle.healthConditions || [];
+    if (conditions.includes('DIABETES')) {
+      add('MS_DIABETES', 'MEDICAL_SAFETY', 'Medical safety',
+        'If you have diabetes, discuss changes to meals, activity, and timing with your care team.',
+        'MEDICAL_SAFETY', 'Because you reported diabetes.');
+    }
+    if (conditions.includes('HEART_DISEASE')) {
+      add('MS_HEART_DISEASE', 'MEDICAL_SAFETY', 'Medical safety',
+        'If you have heart disease, follow your clinician\'s activity guidance and stop if symptoms occur.',
+        'MEDICAL_SAFETY', 'Because you reported heart disease.');
+    }
+
+    if (adult) {
+      const bmiText = {
+        UNDERWEIGHT: 'Your BMI is below the adult healthy range. Focus on regular, nutrient-dense meals and gradual weight gain.',
+        NORMAL_WEIGHT: 'Your BMI is within the adult healthy range. Keep balanced meals and regular movement part of your routine.',
+        OVERWEIGHT: 'Your BMI is above the adult healthy range. Small, sustainable changes can support gradual improvement.',
+        OBESE: 'Your BMI is in the obesity range. Consider a clinician-guided plan and start activity gently.'
+      };
+      const bmiId = band.key === 'NORMAL_WEIGHT' ? 'BMI_HEALTHY' : `BMI_${band.key}`;
+      add(bmiId, 'BMI_GUIDANCE', 'BMI guidance', bmiText[band.key], 'DIRECT',
+        `Because your adult BMI is ${bmi.toFixed(2)}, classified as ${band.label.toLowerCase()}.`);
+    } else {
+      add('BMI_AGE_GATE', 'BMI_GUIDANCE', 'BMI guidance',
+        'Adult BMI categories are not applied for people under 20; growth-based assessment is different.',
+        'DIRECT', 'Because you are under 20.');
+    }
+
+    const nutrition = payload.nutrition || {};
+    if (nutrition.waterIntake === 'LESS_THAN_1_LITRE' || nutrition.waterIntake === 'ONE_TO_TWO_LITRES') {
+      add('HYDRATION_BELOW_BASELINE', 'HYDRATION', 'Hydration',
+        'Your reported water intake may sit below the general 2-litre screening baseline. Keep water available and sip regularly.',
+        'DIRECT', 'Because of your reported water intake.');
+    } else if (nutrition.waterIntake) {
+      add('HYDRATION_MEETS_BASELINE', 'HYDRATION', 'Hydration',
+        'Your reported water intake meets the general 2-litre screening baseline.',
+        'DIRECT', 'Because of your reported water intake.');
+    }
+
+    if (nutrition.sleepDuration === 'LESS_THAN_5_HOURS' || nutrition.sleepDuration === 'FIVE_TO_SIX_HOURS') {
+      add('SLEEP_SHORT', 'SLEEP', 'Sleep',
+        'Your reported sleep is shorter than the commonly recommended adult range. Protect enough time for sleep.',
+        'DIRECT', 'Because of your reported sleep duration.');
+    } else if (nutrition.sleepDuration) {
+      add('SLEEP_IN_RANGE', 'SLEEP', 'Sleep',
+        'Your reported sleep is within the commonly recommended adult range. Keep a consistent schedule.',
+        'DIRECT', 'Because of your reported sleep duration.');
+    }
+
+    add('NUT_BALANCED', 'NUTRITION', 'Nutrition',
+      'Build meals around vegetables, fruit, wholegrains, and a protein source; choose minimally processed foods most often.',
+      'GENERAL', 'Because balanced eating is a general foundation.');
+
+    add('GEN_MEDICAL_DISCLAIMER', 'MEDICAL_SAFETY', 'Medical safety',
+      'These suggestions are general information, not medical advice. Discuss significant changes with a qualified professional.',
+      'GENERAL', 'Standard health-information disclaimer.');
+
+    return {
+      status: 'RULE_BASED',
+      clusterAssignmentAvailable: false,
+      clusterStatus: 'UNAVAILABLE_INCOMPLETE_MODEL_INPUTS',
+      clusterNote: 'A K-Means cluster was not assigned because the 21-feature model needs inputs this application does not collect. The recommendations are rule-based.',
+      adultBmiCategoriesApplied: adult,
+      bmi: { value: bmi, category: adult ? band.key : null, categoryLabel: adult ? band.label : 'Not applied' },
+      recommendations: items.slice(0, 5),
+      limitations: [
+        'K-Means cluster assignment is unavailable because the model inputs are incomplete.',
+        'Recommendations are general information, not medical advice.'
+      ]
+    };
+  },
+
   async assessLifestyle(payload) {
     await delay(280);
 

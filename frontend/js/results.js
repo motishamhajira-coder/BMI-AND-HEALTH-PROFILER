@@ -312,6 +312,50 @@ function renderLifestyleSummaryCards(lifestyleRes, lifestyleState) {
   `;
 }
 
+const PRIORITY_LABELS = {
+  MEDICAL_SAFETY: 'Safety first',
+  DIRECT: 'Personalised',
+  GENERAL: 'General',
+  CONTEXTUAL: 'Context'
+};
+
+function renderRecommendations(recommendationResult) {
+  const panel = document.getElementById('recommendations-panel');
+  const list = document.getElementById('recommendation-list');
+  if (!panel || !list) return;
+
+  const items = recommendationResult?.recommendations;
+  if (!Array.isArray(items) || items.length === 0) {
+    panel.hidden = true;
+    list.innerHTML = '';
+    return;
+  }
+
+  panel.hidden = false;
+
+  const badge = document.getElementById('recs-status-badge');
+  badge.textContent = recommendationResult.clusterAssignmentAvailable ? 'Personalised' : 'Rule-based';
+  badge.className = 'badge-soft';
+
+  const note = document.getElementById('recs-status-note');
+  note.textContent = recommendationResult.clusterNote || '';
+
+  list.innerHTML = items.map((item) => {
+    const priorityLabel = PRIORITY_LABELS[item.priority] || formatEnumLabel(item.priority);
+    const categoryLabel = item.categoryLabel || formatEnumLabel(item.category);
+    return `
+      <article class="rec-item">
+        <div class="rec-item-head">
+          <span class="tag-pill">${escapeHtml(categoryLabel)}</span>
+          <span class="badge-soft ${item.priority === 'MEDICAL_SAFETY' ? 'is-warn' : ''}">${escapeHtml(priorityLabel)}</span>
+        </div>
+        <p class="rec-item-text">${escapeHtml(item.text)}</p>
+        <p class="menu-subhint">Why this: ${escapeHtml(item.reason)}</p>
+      </article>
+    `;
+  }).join('');
+}
+
 export function renderResultsDashboard({
   state,
   useMock,
@@ -320,7 +364,7 @@ export function renderResultsDashboard({
   onRecalculate,
   onStartOver
 }) {
-  const { bmiResult, nutritionResult, lifestyleResult } = state.results;
+  const { bmiResult, nutritionResult, lifestyleResult, recommendationResult } = state.results;
   if (!bmiResult || !nutritionResult) return;
 
   const modeBadge = document.getElementById('results-mode-badge');
@@ -492,6 +536,7 @@ export function renderResultsDashboard({
     ctaBtn.textContent = 'Take the Lifestyle Assessment →';
   }
   renderLifestyleSummaryCards(lifestyleResult, state.lifestyle);
+  renderRecommendations(recommendationResult);
 
   ctaBtn.onclick = onOpenLifestyle;
   document.getElementById('btn-recalculate').onclick = onRecalculate;

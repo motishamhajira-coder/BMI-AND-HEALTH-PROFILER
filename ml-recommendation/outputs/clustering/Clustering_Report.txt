@@ -1,0 +1,151 @@
+========================================================================================
+STAGE 19: K-MEANS CLUSTERING REPORT
+BMI AND HEALTH PROFILER - ML RECOMMENDATION MODULE
+========================================================================================
+Generated: 2026-12-12 21:18:10
+Training Features Input : C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\outputs\preprocessing\Preprocessed_Training_Data.csv (shape=(6247, 21))
+Testing Features Input  : C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\outputs\preprocessing\Preprocessed_Testing_Data.csv (shape=(1562, 21))
+Model Output Location   : C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\models\kmeans_model.joblib
+Metadata Location       : C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\models\kmeans_model_metadata.json
+
+----------------------------------------------------------------------------------------
+1. PURPOSE OF CLUSTERING
+----------------------------------------------------------------------------------------
+  Discover meaningful lifestyle and health-pattern groups among NHANES adults
+  using anthropometry (weight/height), age, dietary recall intake (water/calories),
+  sleep duration, leisure-time physical activity, sedentary time, and 10 chronic
+  medical conditions—without including BMI (BMXBMI) in the clustering feature matrix.
+  BMI is retained separately with SEQN for downstream rule-based recommendations.
+
+----------------------------------------------------------------------------------------
+2. FEATURES USED (21 PREPROCESSED FEATURES)
+----------------------------------------------------------------------------------------
+  Scaled Numerical Features (11, median-imputed & StandardScaler):
+    - BMXWT, BMXHT, RIDAGEYR, Average_Water_Intake_gm, Average_Calorie_Intake_kcal, Average_Sleep_Hours, PAD680, Moderate_Activity_Weekly, Vigorous_Activity_Weekly, Moderate_Activity_Minutes_Weekly, Vigorous_Activity_Minutes_Weekly
+  Unscaled Binary Medical Features (10, mode-imputed & 0/1 encoded: 0=No, 1=Yes):
+    - MCQ010, MCQ160A, MCQ160B, MCQ160C, MCQ160D, MCQ160E, MCQ160F, MCQ160L, MCQ160M, MCQ160P
+
+----------------------------------------------------------------------------------------
+3. FEATURES EXCLUDED AND REASONS
+----------------------------------------------------------------------------------------
+  - BMXBMI (Body Mass Index): Strictly excluded from the K-Means feature matrix
+    so clusters reflect underlying lifestyle and health patterns rather than BMI
+    directly; BMXBMI remains available separately for rule-based recommendations.
+  - SEQN (Participant ID): Excluded to prevent identifier leakage; retained only
+    to align cluster labels back to original participants.
+  - Remaining 284+ NHANES columns: Excluded in Stage 17 (high missingness >70%,
+    zero/near-zero variance, survey weights/admin flags, redundant binned/summary
+    columns, or fields outside the 14 requested user inputs).
+
+----------------------------------------------------------------------------------------
+4. K VALUES EVALUATED (K=2 TO 10 ON TRAINING DATA ONLY)
+----------------------------------------------------------------------------------------
+  K | Inertia (WCSS) |       Drop |  Drop % | Silhouette |  MinN |  MaxN | Sel
+----------------------------------------------------------------------------------------
+  2 |      67,042.74 |        N/A |     N/A |     0.5952 |   149 |  6098 |  No
+  3 |      60,894.14 |   6,148.59 |   9.17% |     0.1596 |   117 |  4410 |  No
+  4 |      56,730.64 |   4,163.51 |   6.84% |     0.1025 |   115 |  2769 | Yes
+  5 |      53,491.58 |   3,239.06 |   5.71% |     0.1033 |    43 |  2675 |  No
+  6 |      51,177.12 |   2,314.46 |   4.33% |     0.0968 |    43 |  2179 |  No
+  7 |      48,972.01 |   2,205.11 |   4.31% |     0.0974 |     1 |  2169 |  No
+  8 |      46,940.06 |   2,031.95 |   4.15% |     0.1013 |     1 |  2135 |  No
+  9 |      45,275.48 |   1,664.58 |   3.55% |     0.1073 |     1 |  2052 |  No
+ 10 |      43,650.13 |   1,625.36 |   3.59% |     0.0970 |     1 |  1303 |  No
+
+----------------------------------------------------------------------------------------
+5. SELECTED K (4) AND JUSTIFICATION
+----------------------------------------------------------------------------------------
+  Selected K        : 4
+  Inertia (WCSS)    : 56,730.64
+  Silhouette Score  : 0.1025
+  Hyperparameters   : random_state=42, n_init=20
+
+  Justification (Metrics + Cluster Interpretability):
+    1) Why K=2 and K=3 were NOT chosen despite higher Silhouette Scores:
+       - K=2 (Silhouette=0.5952) merely isolates 149 extreme high-volume physical
+         activity outliers (2.39%) into Cluster 0 and collapses the remaining 6,098
+         adults (97.61%) into one undifferentiated cluster.
+       - K=3 (Silhouette=0.1596) still collapses 4,410 adults (70.59%) into a single
+         mixed-age cluster alongside 1,720 heavier adults and 117 PA outliers.
+    2) Why K=4 IS optimal:
+       - Elbow inflection: Marginal WCSS reductions drop from 6,148.60 (K=2->3) and
+         4,163.50 (K=3->4) to 3,239.06 (K=4->5) and 2,314.46 (K=5->6), indicating
+         diminishing inertia gains beyond K=4.
+       - Meaningful 4-group lifestyle segmentation: K=4 separates younger healthier
+         adults (n=2,027), older adults with higher chronic-condition burden & lower
+         hydration (n=2,769), higher-weight/higher-calorie/more-sedentary adults
+         (n=1,336), and high-volume leisure physical activity adults (n=115).
+       - No micro-cluster or singleton fragmentation: K=4 maintains min cluster size
+         115 (1.84%), whereas K=5 and K=6 split off a 43-person (0.69%) micro-cluster
+         and K=7..10 all produce a 1-person singleton cluster (MinN=1).
+
+----------------------------------------------------------------------------------------
+6. DATASET SIZES & CLUSTER DISTRIBUTION
+----------------------------------------------------------------------------------------
+  Training dataset size : 6247 rows x 21 features (80% split)
+  Testing dataset size  : 1562 rows x 21 features (20% split)
+
+  Cluster     Train Count   Train %   Test Count    Test %
+  0                   115     1.84%           34     2.18%
+  1                  2027    32.45%          531    33.99%
+  2                  1336    21.39%          334    21.38%
+  3                  2769    44.33%          663    42.45%
+
+----------------------------------------------------------------------------------------
+7. TRAINING CLUSTER PROFILE SUMMARY (COMPUTED ON CORRECTED_TRAINING_DATASET.CSV)
+----------------------------------------------------------------------------------------
+  [Cluster 0] n=115 (1.84%)
+    - BMI (interpretive only, excluded from K-Means): mean=29.75 (median=28.10, SD=7.03, n_valid=84)
+    - Demographics / Body: age mean=53.31 yrs (median=56.0), weight mean=83.94 kg, height mean=168.10 cm
+    - Physical Activity: mod freq=25.23/wk, mod min=1982.2/wk (median=1680.0); vig freq=14.40/wk, vig min=1091.5/wk (median=700.0)
+    - Sedentary & Sleep: sitting=253.6 min/day (median=240.0), sleep=7.75 hrs/day (median=8.00)
+    - Dietary Recall (n_valid=58): water=1595.9 g/day (median=1008.8), calories=2020.5 kcal/day (median=1836.0)
+    - Medical Conditions: any=60.9%, mean count=1.20 | Arthritis=39.1%, Asthma=30.4%, Thyroid=7.0%, COPD=11.3%, CHD=4.4%, Stroke=5.2%, Liver=8.7%, CHF=7.0%, HeartAttack=5.2%, Angina=1.7%
+  [Cluster 1] n=2027 (32.45%)
+    - BMI (interpretive only, excluded from K-Means): mean=27.51 (median=26.40, SD=6.19, n_valid=1350)
+    - Demographics / Body: age mean=35.80 yrs (median=35.0), weight mean=74.34 kg, height mean=164.69 cm
+    - Physical Activity: mod freq=3.29/wk, mod min=205.1/wk (median=120.0); vig freq=1.42/wk, vig min=79.1/wk (median=20.0)
+    - Sedentary & Sleep: sitting=336.8 min/day (median=300.0), sleep=7.93 hrs/day (median=8.00)
+    - Dietary Recall (n_valid=973): water=1565.7 g/day (median=1440.0), calories=1805.1 kcal/day (median=1752.5)
+    - Medical Conditions: any=31.9%, mean count=0.41 | Arthritis=7.4%, Asthma=18.6%, Thyroid=7.0%, COPD=2.1%, CHD=0.3%, Stroke=0.8%, Liver=3.1%, CHF=0.3%, HeartAttack=0.4%, Angina=0.4%
+  [Cluster 2] n=1336 (21.39%)
+    - BMI (interpretive only, excluded from K-Means): mean=33.46 (median=31.80, SD=8.65, n_valid=1323)
+    - Demographics / Body: age mean=51.88 yrs (median=54.0), weight mean=103.94 kg, height mean=176.97 cm
+    - Physical Activity: mod freq=3.09/wk, mod min=194.1/wk (median=120.0); vig freq=1.03/wk, vig min=58.4/wk (median=0.0)
+    - Sedentary & Sleep: sitting=444.8 min/day (median=420.0), sleep=7.52 hrs/day (median=7.64)
+    - Dietary Recall (n_valid=1115): water=1500.9 g/day (median=1260.0), calories=2578.0 kcal/day (median=2472.0)
+    - Medical Conditions: any=53.4%, mean count=0.94 | Arthritis=32.3%, Asthma=19.2%, Thyroid=8.3%, COPD=7.1%, CHD=5.5%, Stroke=3.1%, Liver=6.9%, CHF=4.6%, HeartAttack=4.8%, Angina=2.2%
+  [Cluster 3] n=2769 (44.33%)
+    - BMI (interpretive only, excluded from K-Means): mean=29.09 (median=28.10, SD=6.40, n_valid=2029)
+    - Demographics / Body: age mean=67.68 yrs (median=68.0), weight mean=75.78 kg, height mean=161.55 cm
+    - Physical Activity: mod freq=3.39/wk, mod min=175.2/wk (median=90.0); vig freq=0.64/wk, vig min=31.2/wk (median=0.0)
+    - Sedentary & Sleep: sitting=347.9 min/day (median=300.0), sleep=8.01 hrs/day (median=8.00)
+    - Dietary Recall (n_valid=1708): water=964.7 g/day (median=840.0), calories=1716.4 kcal/day (median=1671.8)
+    - Medical Conditions: any=71.9%, mean count=1.42 | Arthritis=50.8%, Asthma=16.7%, Thyroid=21.4%, COPD=10.9%, CHD=9.2%, Stroke=8.9%, Liver=6.6%, CHF=7.3%, HeartAttack=7.0%, Angina=4.0%
+
+----------------------------------------------------------------------------------------
+8. VERIFICATION CHECKS
+----------------------------------------------------------------------------------------
+  [PASS] Train/Test SEQN overlap count: 0
+  [PASS] Training cluster labels count: 6247 / 6247 (0 missing)
+  [PASS] Testing cluster labels count : 1562 / 1562 (0 missing)
+  [PASS] Exact row alignment with Corrected_Training_dataset.csv & Corrected_Testing_dataset.csv verified
+  [PASS] Saved model loaded via joblib.load() & test predictions match identically: True
+  [PASS] BMXBMI and SEQN strictly excluded from K-Means feature matrix (21 features used)
+  [PASS] Upstream input SHA-256 digests unchanged: True
+
+----------------------------------------------------------------------------------------
+9. LIMITATIONS AND OBSERVATIONS
+----------------------------------------------------------------------------------------
+  1) Low Silhouette Score at K=4 (0.1025) is expected in 21-dimensional mixed
+     continuous + binary medical space because lifestyle and anthropometric traits
+     vary along smooth continua rather than separated spherical islands.
+  2) Right-skewed physical activity extremes (up to 6,300 moderate min/wk and
+     5,040 vigorous min/wk) drive Cluster 0 (n=115) under Euclidean distance.
+  3) Stage 18 median imputation of missing BMI-related inputs (~23% weight/height)
+     and missing dietary recalls (~38.3% water/calories) pulls incomplete records
+     toward population medians prior to clustering; Cluster_Profiles.csv reports
+     exact observed non-missing counts alongside cluster averages.
+  4) Testing cluster proportions closely mirror training cluster proportions,
+     confirming stable generalization of the K=4 centroids to unseen participants.
+========================================================================================

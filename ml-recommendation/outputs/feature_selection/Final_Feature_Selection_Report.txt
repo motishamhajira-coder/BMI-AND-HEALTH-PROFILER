@@ -1,0 +1,121 @@
+==================================================================================
+STAGE 17: FINAL FEATURE SELECTION REPORT
+BMI AND HEALTH PROFILER - ML RECOMMENDATION MODULE
+==================================================================================
+Generated: 2026-12-12 20:51:21
+Training Dataset Analyzed: C:\Users\lenovo\OneDrive\Desktop\amka\BMI-AND-HEALTH-PROFILER\ml-recommendation\data\processed\corrected\Corrected_Training_dataset.csv (shape=(6247, 309))
+Testing Dataset Accessed : NONE (0 rows read; 80:20 split strictly preserved)
+
+----------------------------------------------------------------------------------
+1. SELECTION METHODOLOGY
+----------------------------------------------------------------------------------
+  1) Analyzed strictly Corrected_Training_dataset.csv (n=6,247 adults, 309 columns).
+  2) Verified every candidate column against raw NHANES metadata and Stage 16
+     corrected data-quality reports (Feature_selection_report_corrected.csv,
+     High_Missing_Column_Decisions.csv, Low_Variance_Column_Decisions.csv).
+  3) Mapped verified, reliable columns to the 14 requested user inputs only.
+  4) Eliminated Day 1 / Day 2 dietary recall duplication by specifying two
+     documented 2-day mean features (Average_Water_Intake_gm from DR1_320Z &
+     DR2_320Z; Average_Calorie_Intake_kcal from DR1TKCAL & DR2TKCAL) using
+     available reliable recalls (evaluated in memory without modifying datasets).
+  5) Excluded SEQN, survey weights/admin columns, BMI (BMXBMI), quality flags,
+     all 56 high-missingness (>70%) columns, all 23 constant/near-constant columns,
+     redundant intermediate/binned columns, and unrelated dietary/medical fields.
+  6) Performed NO imputation, scaling, encoding, model training, or dataset edits.
+
+----------------------------------------------------------------------------------
+2. FINAL SELECTED FEATURES (21 FEATURES)
+----------------------------------------------------------------------------------
+Feature                            User Input                      Miss % Dtype   
+BMXWT                              Weight                          23.18% float64 
+BMXHT                              Height                          23.04% float64 
+RIDAGEYR                           Age                              0.00% float64 
+Average_Water_Intake_gm            Water intake                    38.31% float64 
+Average_Calorie_Intake_kcal        Calorie intake                  38.31% float64 
+Average_Sleep_Hours                Sleep                            1.71% float64 
+PAD680                             Activity level                   1.02% float64 
+Moderate_Activity_Weekly           Exercise frequency               0.66% float64 
+Vigorous_Activity_Weekly           Exercise frequency               0.61% float64 
+Moderate_Activity_Minutes_Weekly   Exercise duration / Activity level   0.86% float64 
+Vigorous_Activity_Minutes_Weekly   Exercise duration / Activity level   0.78% float64 
+MCQ010                             Existing health conditions       0.13% float64 
+MCQ160A                            Existing health conditions       0.19% float64 
+MCQ160B                            Existing health conditions       0.24% float64 
+MCQ160C                            Existing health conditions       0.48% float64 
+MCQ160D                            Existing health conditions       0.29% float64 
+MCQ160E                            Existing health conditions       0.10% float64 
+MCQ160F                            Existing health conditions       0.29% float64 
+MCQ160L                            Existing health conditions       0.22% float64 
+MCQ160M                            Existing health conditions       0.27% float64 
+MCQ160P                            Existing health conditions       0.19% float64 
+
+----------------------------------------------------------------------------------
+3. MAPPING OF THE 14 REQUESTED USER INPUTS
+----------------------------------------------------------------------------------
+  1. Weight                        | Supported                          | BMXWT
+  2. Height                        | Supported                          | BMXHT
+  3. Age                           | Supported                          | RIDAGEYR
+  4. Steps                         | Unavailable                        | None (not collected in NHANES L-cycle)
+  5. Water intake                  | Supported (via DR1_320Z/DR2_320Z)  | Average_Water_Intake_gm
+  6. Calorie intake                | Supported                          | Average_Calorie_Intake_kcal
+  7. Sleep                         | Supported                          | Average_Sleep_Hours
+  8. Activity level                | Partially Supported (LTPA + sitting) | PAD680, Moderate_Activity_Minutes_Weekly, Vigorous_Activity_Minutes_Weekly
+  9. Exercise frequency            | Supported                          | Moderate_Activity_Weekly, Vigorous_Activity_Weekly
+  10. Exercise duration            | Supported                          | Moderate_Activity_Minutes_Weekly, Vigorous_Activity_Minutes_Weekly
+  11. Exercise type                | Unavailable                        | None (only moderate vs vigorous intensity recorded)
+  12. Existing health conditions   | Supported (10 chronic indicators)  | MCQ010, MCQ160A-P (10 flags)
+  13. Dietary restrictions         | Unavailable / Unreliable           | None (DRQSDT* >94% missing & constant; DRQSDIET lacks restriction type)
+  14. Food allergies               | Unavailable                        | None (not collected in NHANES; AGQ030 is hay fever)
+
+----------------------------------------------------------------------------------
+4. MISSINGNESS ANALYSIS ON CORRECTED_TRAINING_DATASET.CSV
+----------------------------------------------------------------------------------
+  - Demographics (RIDAGEYR): 0.00% missing (6,247/6,247 valid).
+  - Chronic conditions (MCQ010, MCQ160A-P): 0.10% to 0.48% missing.
+  - Physical activity (Moderate/Vigorous weekly freq & min, PAD680): 0.61% to 1.02% missing
+    (genuine zeros were restored from PAQ_L.xpt in Stage 16).
+  - Sleep (Average_Sleep_Hours): 1.71% missing (6,140/6,247 valid).
+  - Anthropometry (BMXWT, BMXHT): 23.18% and 23.04% missing (exam non-response).
+  - Dietary averages (Average_Water_Intake_gm, Average_Calorie_Intake_kcal): 38.31% missing
+    (reflects 2,393 adults without a reliable dietary recall; DR2 available for 3,440/3,854).
+  - Note on Feature_selection_report_corrected.csv: Stage 16 left original pre-rebuild PA
+    missingness figures inside that metadata CSV; all Stage 17 percentages were freshly
+    computed directly on Corrected_Training_dataset.csv.
+
+----------------------------------------------------------------------------------
+5. EXCLUDED FEATURES SUMMARY
+----------------------------------------------------------------------------------
+  - Dataset columns excluded: 290 / 309
+    (19 selected directly + 4 raw Day 1/Day 2 columns combined into 2 averages = 23 source cols).
+  - High-missingness (>70%) columns excluded: 56 (incl. DRQSDT1-12, DRQSDT91, MCQ follow-ups).
+  - Constant / near-constant columns excluded: 23.
+  - Survey weights/admin & ID excluded: SEQN, WTDRD1, WTDR2D, DR*DRSTZ, DR*EXMER, DRABF, DRDINT, DR*DBIH/DAY/LANG/MRESP/HELP.
+  - Target-derived / redundant exclusions: BMXBMI, SLD012, SLD013, Sleep_Category, SLQ300-330,
+    PAD790Q/U, PAD800, PAD810Q/U, PAD820, Total_Activity_Minutes_Weekly, Sedentary_Category,
+    Reported_Ever_Condition_Count, DR1_320Z/DR2_320Z/DR1TKCAL/DR2TKCAL (replaced by 2-day means).
+  - Candidate name discrepancy verified: DR1TWS and DR2TWS are NOT in NHANES 2021-2023;
+    DR1_320Z and DR2_320Z are the actual plain water intake (gm) columns.
+
+----------------------------------------------------------------------------------
+6. LIMITATIONS OF NHANES DATA FOR THIS RECOMMENDATION SYSTEM
+----------------------------------------------------------------------------------
+  1) Missing user-input domains: Daily steps, specific exercise type, specific dietary
+     restrictions, and food allergies are unavailable or unreliable in NHANES L-cycle.
+     These must be handled at the application/rule layer (e.g., Java backend + frontend)
+     rather than inferred from proxy NHANES columns.
+  2) Dietary recall missingness & self-report bias: ~38.31% of adults lack a reliable
+     24-hour dietary recall, and self-reported calories/water are subject to under-reporting.
+  3) Self-reported medical history: MCQ010/MCQ160A-P capture 'ever diagnosed' rather than
+     current disease severity or active treatment; diabetes/hypertension are not in MCQ_L.
+  4) Sleep boundary censoring & age top-coding: SLD012/SLD013 censor <3h as 2 and >=14h as 14;
+     RIDAGEYR top-codes ages >=80 as 80.
+  5) Cross-sectional design: NHANES captures single-time-point associations, not longitudinal
+     intervention outcomes.
+
+----------------------------------------------------------------------------------
+7. PRESERVATION & INTEGRITY CHECKS
+----------------------------------------------------------------------------------
+  [PASS] Corrected_Training_dataset.csv SHA-256 unchanged: 00fd53edeb6011c4d2292573ffc6a6e1cad61ae94833684167da394f6f7e9481
+  [PASS] Corrected_Testing_dataset.csv  SHA-256 unchanged: bdcf48cc2abe34fd8a5cd4c9852fe9f03d263340dabfc6ac58486c75363181a2
+  [PASS] Zero imputation, scaling, encoding, or model training performed.
+==================================================================================
