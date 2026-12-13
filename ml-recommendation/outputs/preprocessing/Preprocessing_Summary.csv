@@ -1,0 +1,22 @@
+Column_Name,Feature_Group,Train_Missing_Before,Train_Missing_Pct_Before,Train_Missing_After,Test_Missing_Before,Test_Missing_Pct_Before,Test_Missing_After,Imputation_Method,Fitted_Impute_Value,Encoding_Method,Scaling_Method,Train_Scaler_Mean,Train_Scaler_Std,Processed_Dtype
+BMXWT,Numerical,1448,23.18,0,378,24.2,0,Median (fit on training only),79.8,None (continuous numeric),StandardScaler (fit on training only),82.4873,19.7655,float64
+BMXHT,Numerical,1439,23.04,0,373,23.88,0,Median (fit on training only),166.35,None (continuous numeric),StandardScaler (fit on training only),166.6988,8.788,float64
+RIDAGEYR,Numerical,0,0.0,0,0,0.0,0,Median (fit on training only),57.0,None (continuous numeric),StandardScaler (fit on training only),53.6895,17.4839,float64
+Average_Water_Intake_gm,Numerical,2393,38.31,0,618,39.56,0,Median (fit on training only),1080.0,None (continuous numeric),StandardScaler (fit on training only),1204.0295,907.943,float64
+Average_Calorie_Intake_kcal,Numerical,2393,38.31,0,618,39.56,0,Median (fit on training only),1876.0,None (continuous numeric),StandardScaler (fit on training only),1947.9614,648.4319,float64
+Average_Sleep_Hours,Numerical,107,1.71,0,33,2.11,0,Median (fit on training only),8.0,None (continuous numeric),StandardScaler (fit on training only),7.8768,1.4911,float64
+PAD680,Numerical,64,1.02,0,20,1.28,0,Median (fit on training only),300.0,None (continuous numeric),StandardScaler (fit on training only),362.8098,211.1463,float64
+Moderate_Activity_Weekly,Numerical,41,0.66,0,18,1.15,0,Median (fit on training only),3.0,None (continuous numeric),StandardScaler (fit on training only),3.689,6.0952,float64
+Vigorous_Activity_Weekly,Numerical,38,0.61,0,11,0.7,0,Median (fit on training only),0.0,None (continuous numeric),StandardScaler (fit on training only),1.2244,4.1819,float64
+Moderate_Activity_Minutes_Weekly,Numerical,54,0.86,0,23,1.47,0,Median (fit on training only),120.0,None (continuous numeric),StandardScaler (fit on training only),221.3425,418.9435,float64
+Vigorous_Activity_Minutes_Weekly,Numerical,49,0.78,0,13,0.83,0,Median (fit on training only),0.0,None (continuous numeric),StandardScaler (fit on training only),71.5055,242.3709,float64
+MCQ010,Categorical (Binary Medical),8,0.13,0,1,0.06,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160A,Categorical (Binary Medical),12,0.19,0,7,0.45,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160B,Categorical (Binary Medical),15,0.24,0,3,0.19,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160C,Categorical (Binary Medical),30,0.48,0,6,0.38,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160D,Categorical (Binary Medical),18,0.29,0,8,0.51,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160E,Categorical (Binary Medical),6,0.1,0,9,0.58,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160F,Categorical (Binary Medical),18,0.29,0,6,0.38,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160L,Categorical (Binary Medical),14,0.22,0,1,0.06,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160M,Categorical (Binary Medical),17,0.27,0,5,0.32,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64
+MCQ160P,Categorical (Binary Medical),12,0.19,0,4,0.26,0,Most frequent / mode (fit on training only),No (2.0 -> 0),"Binary (1.0=Yes -> 1, 2.0=No -> 0)",None (not scaled),,,int64

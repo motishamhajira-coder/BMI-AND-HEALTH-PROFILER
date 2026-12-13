@@ -1,0 +1,8 @@
+NHANES_Domain,Original_Columns_In_Dataset,Selected_Existing_Columns,Selected_Combined_Features,Total_Final_Selected_Features,Excluded_Dataset_Columns,High_Missing_gt70_Columns,Constant_Or_Near_Constant_Columns,Selected_Mean_Missing_Pct,Selected_Max_Missing_Pct,Mapped_User_Inputs,Domain_Notes
+A. Demographic features,3,1,0,1,2,0,0,0.0,0.0,Age,Direct/engineered reliable features retained.
+B. BMI and body measurement features,3,2,0,2,1,0,0,23.11,23.18,"Weight, Height",Direct/engineered reliable features retained.
+C. Dietary intake features,247,0,2,2,247,46,22,38.31,38.31,"Water intake, Calorie intake","2 combined 2-day averages created from 4 raw Day 1/Day 2 columns (DR1_320Z, DR2_320Z, DR1TKCAL, DR2TKCAL)."
+D. Physical activity features,13,5,0,5,8,0,0,0.79,1.02,"Activity level, Exercise frequency, Exercise duration / Activity level",Direct/engineered reliable features retained.
+E. Sleep features,9,1,0,1,8,0,0,1.71,1.71,Sleep,Direct/engineered reliable features retained.
+F. Medical condition features,28,10,0,10,18,10,1,0.24,0.48,Existing health conditions,Direct/engineered reliable features retained.
+G. Dietary behaviour features,6,0,0,0,6,0,0,,,None,All columns excluded (meal delivery/shopping behaviors unrelated to the 14 requested inputs).

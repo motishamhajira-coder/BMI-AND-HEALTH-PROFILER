@@ -87,6 +87,7 @@ export function createApiClient(config) {
   function buildNutritionPayload(page2, dailyCaloriesEstimate) {
     return {
       waterIntake: page2.waterIntake,
+      calorieIntake: page2.calorieIntake || null,
       dailyCaloriesConsumed: CALORIE_CHOICE_TO_KCAL[page2.calorieIntake] ?? null,
       dailyCalories: dailyCaloriesEstimate ?? null,
       sleepDuration: page2.sleepHours,
@@ -114,6 +115,14 @@ export function createApiClient(config) {
     };
   }
 
+  function buildRecommendationPayload(page1, page2, life, dailyCaloriesEstimate) {
+    return {
+      bmi: buildBmiPayload(page1),
+      nutrition: page2 ? buildNutritionPayload(page2, dailyCaloriesEstimate) : null,
+      lifestyle: life ? buildLifestylePayload(life) : null
+    };
+  }
+
   return {
     async calculateBmi(page1) {
       const payload = buildBmiPayload(page1);
@@ -132,13 +141,29 @@ export function createApiClient(config) {
         ? await mockApi.assessNutrition(nutritionPayload)
         : await postJson('/api/nutrition/assess', nutritionPayload);
 
-      return { bmiResult, nutritionResult };
+      let recommendationResult = null;
+      try {
+        const recommendationPayload = buildRecommendationPayload(page1, page2, null, bmiResult.dailyCalories);
+        recommendationResult = config.USE_MOCK
+          ? await mockApi.generateRecommendations(recommendationPayload)
+          : await postJson('/api/recommendations/generate', recommendationPayload);
+      } catch (err) {
+        console.warn('Recommendation generation was unavailable; showing assessment results only.', err);
+      }
+
+      return { bmiResult, nutritionResult, recommendationResult };
     },
 
     async assessLifestyle(life) {
       const payload = buildLifestylePayload(life);
       if (config.USE_MOCK) return mockApi.assessLifestyle(payload);
       return postJson('/api/lifestyle/assess', payload);
+    },
+
+    async generateRecommendations(page1, page2, life, dailyCaloriesEstimate) {
+      const payload = buildRecommendationPayload(page1, page2, life, dailyCaloriesEstimate);
+      if (config.USE_MOCK) return mockApi.generateRecommendations(payload);
+      return postJson('/api/recommendations/generate', payload);
     }
   };
 }

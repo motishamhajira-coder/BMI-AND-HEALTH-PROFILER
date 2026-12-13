@@ -434,6 +434,24 @@
           <!-- Lifestyle Summary Cards (populated after lifestyle completion) -->
           <div class="lifestyle-summary-grid" id="lifestyle-summary-grid" hidden></div>
 
+          <!-- Personalised Recommendations -->
+          <section class="results-card recs-card" id="recommendations-panel" aria-labelledby="recs-heading" hidden>
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </span>
+                <h2 class="card-title" id="recs-heading">Personalised Recommendations</h2>
+              </div>
+              <span class="badge-soft" id="recs-status-badge">Rule-based</span>
+            </div>
+            <p class="menu-subhint" id="recs-status-note"></p>
+            <div class="recs-list" id="recommendation-list"></div>
+          </section>
+
           <!-- Dashboard Actions -->
           <div class="results-actions no-print">
             <button class="btn btn-outline" type="button" id="btn-recalculate">← Recalculate</button>
